@@ -152,6 +152,20 @@ class PengalihanAsetIndex extends Component
         if (! $this->resolveLokasiPengalihan($user, $isGlobalAdmin)) {
             return;
         }
+
+        if (empty($this->selected_aset_ids)) {
+            if (! $this->selected_barang_id) {
+                $this->addError('selected_barang_id', 'Aset / komoditas yang ingin dialihkan wajib dipilih.');
+                $this->toast('Pilih aset / komoditas yang ingin dialihkan terlebih dahulu.', 'danger');
+                return;
+            }
+
+            if (! $this->selected_penyedia_key) {
+                $this->addError('selected_penyedia_key', 'Lokasi fasilitas asal pemilik aset wajib dipilih.');
+                $this->toast('Pilih lokasi fasilitas asal pemilik aset terlebih dahulu.', 'danger');
+                return;
+            }
+        }
         $this->validate([
             'tipe_asal' => 'required|in:RUANGAN,GUDANG',
             'unit_asal_id' => 'required_if:tipe_asal,RUANGAN|nullable|exists:unit,id',

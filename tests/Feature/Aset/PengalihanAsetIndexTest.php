@@ -375,4 +375,29 @@ class PengalihanAsetIndexTest extends TestCase
             ->assertDontSee('Maksimal 1 unit tersedia')
             ->assertSee('Pilih fasilitas penyedia asal terlebih dahulu');
     }
+
+    public function test_submitting_without_selecting_asset_shows_validation_error_on_selected_barang_id(): void
+    {
+        $this->actingAs($this->userAdmin);
+
+        Livewire::test(PengalihanAsetIndex::class)
+            ->call('openCreateModal')
+            ->set('alasan', 'Relokasi aset tanpa memilih komoditas terlebih dahulu')
+            ->call('submitPengalihan')
+            ->assertHasErrors(['selected_barang_id'])
+            ->assertSee('Aset / komoditas yang ingin dialihkan wajib dipilih.');
+    }
+
+    public function test_submitting_with_asset_but_without_provider_shows_validation_error_on_selected_penyedia_key(): void
+    {
+        $this->actingAs($this->userAdmin);
+
+        Livewire::test(PengalihanAsetIndex::class)
+            ->call('openCreateModal')
+            ->set('selected_barang_id', $this->aset->barang_id)
+            ->set('alasan', 'Relokasi aset tanpa memilih penyedia asal')
+            ->call('submitPengalihan')
+            ->assertHasErrors(['selected_penyedia_key'])
+            ->assertSee('Lokasi fasilitas asal pemilik aset wajib dipilih.');
+    }
 }

@@ -28,6 +28,9 @@
                                 Ditemukan {{ count($daftarPenyediaAset) }} fasilitas pemilik yang memiliki unit komoditas ini.
                             </p>
                         @endif
+                        @error('selected_aset_ids')
+                            <p class="text-xs text-red-500 mt-1.5 font-medium">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
@@ -100,54 +103,56 @@
                         Tahap 3: Lokasi Tujuan & Keperluan Pengalihan
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
-                        {{-- Lokasi Tujuan Penerima (Diperlebar ke 6/12 kolom) --}}
-                        <div class="sm:col-span-6">
-                            <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                Lokasi Tujuan Penerima (Permanen) <span class="text-red-500">*</span>
-                            </label>
-                            @if (! $isGlobalAdmin)
-                                <div class="p-2.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium text-zinc-800 dark:text-zinc-200 flex items-center gap-2">
-                                    <flux:icon name="{{ auth()->user()?->unit_id ? 'building-office' : 'building-storefront' }}" class="size-4 text-blue-600" />
-                                    <span>{{ $namaLokasiAsalUser }}</span>
-                                </div>
-                            @else
-                                <div class="flex items-center gap-3 text-xs mb-2">
-                                    <label class="flex items-center gap-1.5 cursor-pointer">
-                                        <input type="radio" value="RUANGAN" wire:model.live="tipe_tujuan" class="text-blue-600" />
-                                        <span>Ruangan / Unit</span>
-                                    </label>
-                                    <label class="flex items-center gap-1.5 cursor-pointer">
-                                        <input type="radio" value="GUDANG" wire:model.live="tipe_tujuan" class="text-blue-600" />
-                                        <span>Gudang Logistik</span>
-                                    </label>
-                                </div>
-                                @if ($tipe_tujuan === 'RUANGAN')
-                                    <x-ui.searchable-select
-                                        model="unit_tujuan_id"
-                                        placeholder="-- Cari Ruangan / Unit Tujuan --"
-                                        :options="$units->map(fn($u) => ['id' => $u->id, 'nama' => $u->nama, 'sub' => $u->kode])"
-                                        live="true"
-                                        required
-                                    />
-                                    @error('unit_tujuan_id') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+                        {{-- Lokasi Tujuan Penerima --}}
+                        <div class="{{ $isGlobalAdmin ? 'sm:col-span-12' : 'sm:col-span-5' }}">
+                            <flux:field>
+                                <flux:label><span>Lokasi Tujuan (Permanen) <span class="text-red-500">*</span></span></flux:label>
+                                @if (! $isGlobalAdmin)
+                                    <div class="h-10 px-3 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm font-medium text-zinc-800 dark:text-zinc-200 flex items-center gap-2 min-w-0">
+                                        <flux:icon name="{{ auth()->user()?->unit_id ? 'building-office' : 'building-storefront' }}" class="size-4 text-blue-600 shrink-0" />
+                                        <span class="truncate">{{ $namaLokasiAsalUser }}</span>
+                                    </div>
                                 @else
-                                    <x-ui.searchable-select
-                                        model="gudang_tujuan_id"
-                                        placeholder="-- Cari Gudang Logistik Tujuan --"
-                                        :options="$gudangs->map(fn($g) => ['id' => $g->id, 'nama' => $g->nama, 'sub' => $g->kode])"
-                                        live="true"
-                                        required
-                                    />
-                                    @error('gudang_tujuan_id') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                                    <div class="space-y-2">
+                                        <div class="flex items-center gap-4 text-xs">
+                                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                                <input type="radio" value="RUANGAN" wire:model.live="tipe_tujuan" class="text-blue-600" />
+                                                <span>Ruangan / Unit</span>
+                                            </label>
+                                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                                <input type="radio" value="GUDANG" wire:model.live="tipe_tujuan" class="text-blue-600" />
+                                                <span>Gudang Logistik</span>
+                                            </label>
+                                        </div>
+                                        @if ($tipe_tujuan === 'RUANGAN')
+                                            <x-ui.searchable-select
+                                                model="unit_tujuan_id"
+                                                placeholder="-- Cari Ruangan / Unit Tujuan --"
+                                                :options="$units->map(fn($u) => ['id' => $u->id, 'nama' => $u->nama, 'sub' => $u->kode])"
+                                                live="true"
+                                                required
+                                            />
+                                            @error('unit_tujuan_id') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                                        @else
+                                            <x-ui.searchable-select
+                                                model="gudang_tujuan_id"
+                                                placeholder="-- Cari Gudang Logistik Tujuan --"
+                                                :options="$gudangs->map(fn($g) => ['id' => $g->id, 'nama' => $g->nama, 'sub' => $g->kode])"
+                                                live="true"
+                                                required
+                                            />
+                                            @error('gudang_tujuan_id') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                                        @endif
+                                    </div>
                                 @endif
-                            @endif
+                            </flux:field>
                         </div>
 
-                        {{-- Jumlah Unit yang Dialihkan (Diringkas ke 3/12 kolom) --}}
-                        <div class="sm:col-span-3">
+                        {{-- Jumlah Unit yang Dialihkan --}}
+                        <div class="{{ $isGlobalAdmin ? 'sm:col-span-6' : 'sm:col-span-3' }}">
                             <flux:field>
-                                <flux:label>Jumlah Unit Dialihkan <span class="text-red-500">*</span></flux:label>
+                                <flux:label><span>Jumlah Unit <span class="text-red-500">*</span></span></flux:label>
                                 <flux:input type="number" min="1" max="{{ $this->maxQuantity }}" wire:model.live="quantity" required />
                                 <flux:description class="text-[11px] text-zinc-500 mt-0.5">
                                     @if ($selected_penyedia_key)
@@ -160,10 +165,10 @@
                             </flux:field>
                         </div>
 
-                        {{-- Tanggal Pengalihan (Diringkas ke 3/12 kolom) --}}
-                        <div class="sm:col-span-3">
+                        {{-- Tanggal Pengalihan --}}
+                        <div class="{{ $isGlobalAdmin ? 'sm:col-span-6' : 'sm:col-span-4' }}">
                             <flux:field>
-                                <flux:label>Tanggal Eksekusi Pengalihan <span class="text-red-500">*</span></flux:label>
+                                <flux:label><span>Tanggal Pengalihan <span class="text-red-500">*</span></span></flux:label>
                                 <flux:input type="date" wire:model="tanggal_pengalihan" required />
                                 <flux:error name="tanggal_pengalihan" />
                             </flux:field>
