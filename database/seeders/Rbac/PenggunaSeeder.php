@@ -18,7 +18,8 @@ class PenggunaSeeder extends Seeder
      */
     public function run(): void
     {
-        $defaultPassword = Hash::make(env('SEEDER_DEFAULT_PASSWORD', 'SimlogRS@2026!'));
+        $defaultPassword = Hash::make((string) config('simlog.quick_login.password', 'SimlogRS@2026!'));
+        $forcePasswordChange = app()->environment('production');
 
         $users = [
             [
@@ -266,6 +267,7 @@ class PenggunaSeeder extends Seeder
                     'password' => $u['password'],
                     'no_telepon' => $u['no_telepon'],
                     'status' => $u['status'],
+                    'wajib_ganti_password' => $forcePasswordChange,
                 ]
             );
 

@@ -41,14 +41,14 @@ class AsetKatalogApiController extends ApiController
             return $this->jsonError("Aset dengan kode atau kata kunci '{$query}' tidak ditemukan di sistem.", 404);
         }
 
-        return $this->jsonSuccess($this->payloadAset($aset), 'Data aset berhasil ditemukan.');
+        return $this->jsonSuccess($this->payloadAset($aset, $request->user()), 'Data aset berhasil ditemukan.');
     }
 
     /**
      * Ambil profil fisik dan status terkini aset berdasarkan ID.
      * GET /v1/aset/detail/{id}
      */
-    public function detailAset(int $id): JsonResponse
+    public function detailAset(Request $request, int $id): JsonResponse
     {
         $aset = Aset::with(['barang.kategori', 'barang.satuan', 'barang.merek', 'unit', 'gudang', 'lokasiGudang'])
             ->withCount('permintaanMaintenance')
@@ -57,13 +57,13 @@ class AsetKatalogApiController extends ApiController
             return $this->jsonError('Data aset tidak ditemukan.', 404);
         }
 
-        return $this->jsonSuccess($this->payloadAset($aset), 'Data aset berhasil ditemukan.');
+        return $this->jsonSuccess($this->payloadAset($aset, $request->user()), 'Data aset berhasil ditemukan.');
     }
 
     /**
      * Payload detail aset (lokasi, peminjaman aktif/antrean, riwayat) untuk scanQr & detailAset.
      */
-    protected function payloadAset(Aset $aset): array
+    protected function payloadAset(Aset $aset, $user = null): array
     {
         $lokasiSaatIni = $aset->unit ? $aset->unit->nama : ($aset->gudang ? $aset->gudang->nama . ($aset->lokasiGudang ? " (Rak: {$aset->lokasiGudang->nama})" : '') : '-');
 
@@ -72,7 +72,7 @@ class AsetKatalogApiController extends ApiController
         $antreanPeminjaman = null;
         $transaksiPinjam = PermintaanPeminjaman::whereHas('detail', fn ($q) => $q->where('aset_id', $aset->id))
             ->whereIn('status', StatusPeminjaman::aktif())
-            ->with(['unitPeminjam', 'pengaju'])
+            ->with(['unitPeminjam', 'unitPenyedia', 'gudangPenyedia', 'pengaju', 'detail'])
             ->latest('id')
             ->first();
 
@@ -83,6 +83,31 @@ class AsetKatalogApiController extends ApiController
                 $antreanPeminjaman = $this->formatAntreanPeminjaman($transaksiPinjam);
             }
         }
+
+        if ($peminjamanAktif) {
+            $tipePenyedia = $peminjamanAktif->tipe_penyedia;
+            $penyediaId = $tipePenyedia === 'RUANGAN'
+                ? $peminjamanAktif->unit_penyedia_id
+                : $peminjamanAktif->gudang_penyedia_id;
+            $namaPenyedia = $tipePenyedia === 'RUANGAN'
+                ? ($peminjamanAktif->unitPenyedia?->nama ?? '-')
+                : ($peminjamanAktif->gudangPenyedia?->nama ?? '-');
+        } elseif ($aset->status === StatusAset::Dipinjam->value) {
+            $tipePenyedia = null;
+            $penyediaId = null;
+            $namaPenyedia = '-';
+        } else {
+            $tipePenyedia = $aset->unit_id ? 'RUANGAN' : ($aset->gudang_id ? 'GUDANG' : null);
+            $penyediaId = $aset->unit_id ?: $aset->gudang_id;
+            $namaPenyedia = $aset->unit?->nama ?? $aset->gudang?->nama ?? '-';
+        }
+
+        $canViewFinancials = (bool) ($user && (
+            $user->hasRole(['super_admin', 'admin_logistik', 'pengadaan', 'manajemen', 'auditor']) ||
+            $user->can('view_any_pengadaan::pesanan::pembelian') ||
+            $user->can('view_any_pengadaan::realisasi::anggaran') ||
+            $user->can('view_any_master::aset')
+        ));
 
         $latestMaintenance = $aset->permintaanMaintenance()->latest('id')->first();
         $riwayatPeminjaman = $aset->riwayatPeminjaman();
@@ -100,12 +125,12 @@ class AsetKatalogApiController extends ApiController
             'kondisi'              => $aset->kondisi,
             'unit_id'              => $aset->unit_id,
             'gudang_id'            => $aset->gudang_id,
-            'tipe_penyedia'        => $aset->unit_id ? 'RUANGAN' : 'GUDANG',
-            'penyedia_id'          => $aset->unit_id ?: $aset->gudang_id,
-            'nama_penyedia'        => $aset->unit?->nama ?? $aset->gudang?->nama ?? '-',
+            'tipe_penyedia'        => $tipePenyedia,
+            'penyedia_id'          => $penyediaId,
+            'nama_penyedia'        => $namaPenyedia,
             'lokasi_tercatat'      => $lokasiSaatIni,
             'penanggung_jawab'     => $peminjamanAktif ? $peminjamanAktif->unitPeminjam?->nama : $lokasiSaatIni,
-            'nilai_perolehan'      => (float) ($aset->nilai_perolehan ?? 0),
+            'nilai_perolehan'      => $canViewFinancials ? (float) ($aset->nilai_perolehan ?? 0) : 0.0,
             'tanggal_perolehan'    => $aset->tanggal_perolehan?->format('Y-m-d') ?? '-',
             'total_riwayat_servis'     => (int) ($aset->permintaan_maintenance_count ?? 0),
             'total_riwayat_peminjaman' => $riwayatPeminjaman->count(),

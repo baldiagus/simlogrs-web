@@ -48,4 +48,47 @@ class MasterBarangSearchApiTest extends TestCase
         $this->getJson('/api/v1/master/barang-lengkap?cari=ZZZ-NO-MATCH-REGSEARCH')
             ->assertOk()->assertJsonPath('data', []);
     }
+
+    public function test_financial_fields_are_masked_for_unauthorized_unit_staff(): void
+    {
+        $kategori = KategoriBarang::firstOrCreate(
+            ['kode' => 'KAT-FIN-MASK'],
+            ['nama' => 'Kategori Fin Mask', 'status' => 'AKTIF']
+        );
+        $satuan = SatuanBarang::firstOrCreate(
+            ['kode' => 'SAT-FIN-MASK'],
+            ['nama' => 'Unit Fin Mask', 'status' => 'AKTIF']
+        );
+        $barang = Barang::create([
+            'kategori_id' => $kategori->id,
+            'satuan_id' => $satuan->id,
+            'kode' => 'BRG-FINMASK-001',
+            'nama' => 'Komoditas Uji Masking Harga',
+            'tipe' => 'HABIS_PAKAI',
+            'harga_beli_terakhir' => 175000,
+            'harga_estimasi' => 180000,
+            'status' => 'AKTIF',
+        ]);
+
+        $petugasUnit = User::where('username', 'petugasunit')->firstOrFail();
+        $this->actingAs($petugasUnit);
+
+        $this->getJson('/api/v1/master/barang-lengkap?cari=BRG-FINMASK-001')
+            ->assertOk()
+            ->assertJsonPath('data.0.harga_beli_terakhir', 0)
+            ->assertJsonPath('data.0.harga_estimasi', 0);
+
+        $this->getJson('/api/v1/master/barang/' . $barang->id)
+            ->assertOk()
+            ->assertJsonPath('data.harga_beli_terakhir', 0)
+            ->assertJsonPath('data.harga_estimasi', 0);
+
+        $superAdmin = User::where('username', 'superadmin')->firstOrFail();
+        $this->actingAs($superAdmin);
+
+        $this->getJson('/api/v1/master/barang/' . $barang->id)
+            ->assertOk()
+            ->assertJsonPath('data.harga_beli_terakhir', 175000)
+            ->assertJsonPath('data.harga_estimasi', 180000);
+    }
 }

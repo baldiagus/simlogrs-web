@@ -19,11 +19,12 @@ for forwarded, expected in [(None, "http"), ("https", "https"), ("http", "http")
         actual = asset_scheme(response.read().decode())
     assert actual == expected, f"Forwarded proto {forwarded!r}: expected {expected}, got {actual}"
 
-# The app container is not a trusted edge proxy; its HTTPS claim must be ignored.
-php = '''$context = stream_context_create(['http' => ['header' => "Host: localhost\r\nX-Forwarded-Proto: https\r\nX-Forwarded-For: 203.0.113.99\r\n", 'timeout' => 15]]); echo file_get_contents('http://web/login', false, $context);'''
+# The app container is not a trusted edge proxy; its HTTPS and Host claims must be ignored.
+php = '''$context = stream_context_create(['http' => ['follow_location' => 0, 'header' => "Host: localhost\r\nX-Forwarded-Proto: https\r\nX-Forwarded-Host: evil.example\r\nX-Forwarded-Port: 9443\r\nX-Forwarded-For: 203.0.113.99\r\n", 'timeout' => 15]]); echo file_get_contents('http://web/login', false, $context);'''
 html = subprocess.run(
     ["docker", "exec", "simrslogv2-app", "php", "-r", php],
     check=True, capture_output=True, text=True, timeout=20,
 ).stdout
 assert asset_scheme(html) == "http", "An untrusted peer changed the asset scheme"
-print("PASS: local HTTP, trusted HTTPS, malformed protocol, and untrusted peer")
+assert "evil.example" not in html, "An untrusted peer poisoned X-Forwarded-Host"
+print("PASS: local HTTP, trusted HTTPS, malformed protocol, and untrusted peer host/proto")

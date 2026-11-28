@@ -22,12 +22,7 @@ class MasterApiController extends ApiController
      */
     public function barangLengkap(Request $request): JsonResponse
     {
-        $user = $request->user();
-        $canViewFinancials = $user && (
-            $user->hasRole(['super_admin', 'admin_logistik']) ||
-            $user->can('view_any_pengadaan::pesanan::pembelian') ||
-            $user->can('view_any_pengadaan::realisasi::anggaran')
-        );
+        $canViewFinancials = $this->canViewFinancials($request->user());
 
         $tipe = $request->query('tipe');
         $kategoriId = $request->query('kategori_id');
@@ -74,8 +69,8 @@ class MasterApiController extends ApiController
                 'simbol_satuan'       => $b->satuan?->simbol ?? $b->satuan?->nama ?? 'Pcs',
                 'merek'               => $b->merek?->nama ?? '-',
                 'pemasok'             => $b->pemasokDefault?->nama ?? 'Belum ditentukan',
-                'harga_beli_terakhir' => (float) ($b->harga_beli_terakhir ?? 0),
-                'harga_estimasi'      => (float) ($b->harga_estimasi ?? 0),
+                'harga_beli_terakhir' => $canViewFinancials ? (float) ($b->harga_beli_terakhir ?? 0) : 0.0,
+                'harga_estimasi'      => $canViewFinancials ? (float) ($b->harga_estimasi ?? 0) : 0.0,
                 'stok_minimum'        => (int) ($b->stok_minimum ?? 0),
                 'stok_maksimum'       => (int) ($b->stok_maksimum ?? 0),
                 'titik_pesan'         => (int) ($b->titik_pesan ?? 0),
@@ -95,12 +90,7 @@ class MasterApiController extends ApiController
      */
     public function detailBarang(Request $request, int $id): JsonResponse
     {
-        $user = $request->user();
-        $canViewFinancials = $user && (
-            $user->hasRole(['super_admin', 'admin_logistik']) ||
-            $user->can('view_any_pengadaan::pesanan::pembelian') ||
-            $user->can('view_any_pengadaan::realisasi::anggaran')
-        );
+        $canViewFinancials = $this->canViewFinancials($request->user());
 
         $barang = Barang::with([
             'satuan',
@@ -124,7 +114,7 @@ class MasterApiController extends ApiController
             default     => 'Habis Pakai (ATK/ART)',
         };
 
-        [$daftarAset, $daftarBatch, $daftarRuangan] = $this->sebaranFisikBarang($barang);
+        [$daftarAset, $daftarBatch, $daftarRuangan] = $this->sebaranFisikBarang($barang, $canViewFinancials);
         [$stokGudang, $stokRuangan, $totalAset] = $this->hitungStokBarang($barang);
 
         $data = [
@@ -139,8 +129,8 @@ class MasterApiController extends ApiController
             'simbol_satuan'       => $barang->satuan?->simbol ?? $barang->satuan?->nama ?? 'Pcs',
             'merek'               => $barang->merek?->nama ?? '-',
             'pemasok'             => $barang->pemasokDefault?->nama ?? 'Belum ditentukan',
-            'harga_beli_terakhir' => (float) ($barang->harga_beli_terakhir ?? 0),
-            'harga_estimasi'      => (float) ($barang->harga_estimasi ?? 0),
+            'harga_beli_terakhir' => $canViewFinancials ? (float) ($barang->harga_beli_terakhir ?? 0) : 0.0,
+            'harga_estimasi'      => $canViewFinancials ? (float) ($barang->harga_estimasi ?? 0) : 0.0,
             'stok_minimum'        => (int) ($barang->stok_minimum ?? 0),
             'stok_maksimum'       => (int) ($barang->stok_maksimum ?? 0),
             'titik_pesan'         => (int) ($barang->titik_pesan ?? 0),
@@ -159,7 +149,7 @@ class MasterApiController extends ApiController
     /**
      * Daftar aset fisik, batch gudang, dan sebaran stok ruangan untuk satu barang.
      */
-    private function sebaranFisikBarang(Barang $barang): array
+    private function sebaranFisikBarang(Barang $barang, bool $canViewFinancials): array
     {
         // Jika Tipe ASET: daftar fisik unit terdaftar
         $daftarAset = [];
@@ -189,7 +179,7 @@ class MasterApiController extends ApiController
             'rak'                 => $sb->lokasiGudang?->nama ?? $sb->lokasiGudang?->kode ?? '-',
             'tanggal_kedaluwarsa' => $sb->tanggal_kedaluwarsa?->format('Y-m-d'),
             'jumlah'              => (int) $sb->jumlah,
-            'harga_satuan'        => (float) $sb->harga_satuan,
+            'harga_satuan'        => $canViewFinancials ? (float) $sb->harga_satuan : 0.0,
         ])->values();
 
         $daftarRuangan = $barang->stokRuangan->where('jumlah', '>', 0)->map(fn ($sr) => [
@@ -224,6 +214,7 @@ class MasterApiController extends ApiController
      */
     public function asetLengkap(Request $request): JsonResponse
     {
+        $canViewFinancials = $this->canViewFinancials($request->user());
         $lokasiTipe = $request->query('lokasi_tipe'); // 'RUANGAN' atau 'GUDANG'
         $status = $request->query('status');
         $kondisi = $request->query('kondisi');
@@ -243,7 +234,7 @@ class MasterApiController extends ApiController
                 });
             });
 
-        $items = $query->orderBy('kode_aset')->limit(100)->get()->map(function ($a) {
+        $items = $query->orderBy('kode_aset')->limit(100)->get()->map(function ($a) use ($canViewFinancials) {
             $isRuangan = $a->unit_id !== null;
             $lokasi = $isRuangan
                 ? ($a->unit?->nama ?? 'Ruangan')
@@ -261,11 +252,20 @@ class MasterApiController extends ApiController
                 'kondisi'          => $a->kondisi,
                 'status'           => $a->status,
                 'tanggal_perolehan'=> $a->tanggal_perolehan?->format('Y-m-d') ?? '-',
-                'nilai_perolehan'  => (float) ($a->nilai_perolehan ?? 0),
+                'nilai_perolehan'  => $canViewFinancials ? (float) ($a->nilai_perolehan ?? 0) : 0.0,
             ];
         });
 
         return $this->jsonSuccess($items, 'Register aset fisik berhasil dimuat.');
+    }
+
+    private function canViewFinancials($user): bool
+    {
+        return (bool) ($user && (
+            $user->hasRole(['super_admin', 'admin_logistik', 'pengadaan', 'manajemen', 'auditor']) ||
+            $user->can('view_any_pengadaan::pesanan::pembelian') ||
+            $user->can('view_any_pengadaan::realisasi::anggaran')
+        ));
     }
 
     /**
