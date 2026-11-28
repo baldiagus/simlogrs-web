@@ -555,13 +555,20 @@ class PengadaanDummySeeder extends Seeder
                         ]
                     );
 
+                    $rcvBatches = (! empty($poData['rcv']) && ($poData['rcv']['status'] ?? 'LENGKAP') !== 'DITOLAK')
+                        ? collect($poData['rcv']['batches'] ?? [])
+                        : collect();
+
                     // Detail PO
                     foreach ($data['items'] as $it) {
                         $brgObj = $barangs->get($it['kode']);
                         if (! $brgObj) continue;
 
-                        $isReceived = in_array($poData['status'], ['DITERIMA_LENGKAP', 'DITERIMA_SEBAGIAN']);
-                        $qtyDiterima = $isReceived ? $it['qty'] : 0;
+                        $qtyDiterima = match ($poData['status']) {
+                            'DITERIMA_LENGKAP' => $it['qty'],
+                            'DITERIMA_SEBAGIAN' => min($it['qty'], (int) $rcvBatches->where('brg', $it['kode'])->sum('qty')),
+                            default => 0,
+                        };
 
                         PesananPembelianDetail::firstOrCreate(
                             [

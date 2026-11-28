@@ -19,7 +19,7 @@
                     <span>Perhatian: Penolakan Fisik Inbound</span>
                 </div>
                 <p>
-                    Barang vendor yang ditolak <strong>tidak akan dimasukkan ke dalam stok fisik rumah sakit</strong> (kuantitas diterima = 0). Dokumen bukti kedatangan (RCV) akan diterbitkan dengan status <strong>DITOLAK</strong> untuk keperluan audit dan klaim retur rekanan.
+                    Barang vendor yang ditolak <strong>tidak akan dimasukkan ke dalam stok fisik rumah sakit</strong> (kuantitas diterima = 0). Dokumen bukti kedatangan (RCV) akan diterbitkan dengan status <strong>DITOLAK</strong> untuk keperluan audit dan klaim retur rekanan. Status PO tetap aktif (tidak dibatalkan) agar vendor dapat mengirimkan ulang barang pengganti.
                 </p>
             </div>
 

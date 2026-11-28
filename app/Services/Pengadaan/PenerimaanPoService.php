@@ -217,6 +217,13 @@ class PenerimaanPoService
                 return null;
             }
 
+            $adaSisaBelumDiterima = $po->detail->contains(
+                fn ($d) => (int) $d->jumlah_dipesan > (int) $d->jumlah_diterima
+            );
+            if (! $adaSisaBelumDiterima) {
+                return null;
+            }
+
             $rcvKode = CodeGenerator::generate('RCV', PenerimaanBarang::class, 'kode', 'Ym', 3);
 
             $penerimaan = PenerimaanBarang::create([

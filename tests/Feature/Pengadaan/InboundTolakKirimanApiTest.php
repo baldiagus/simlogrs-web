@@ -210,4 +210,27 @@ class InboundTolakKirimanApiTest extends TestCase
 
         $response->assertStatus(422);
     }
+
+    public function test_po_tanpa_sisa_kuantitas_tidak_dapat_ditolak(): void
+    {
+        $po = $this->createPo('DITERIMA_SEBAGIAN');
+        $po->detail()->update(['jumlah_diterima' => 10]);
+
+        $user = $this->makeUser(
+            roles: ['petugas_gudang'],
+            permissions: [self::PERM_TERIMA_PO],
+            gudangId: $this->gudang->id
+        );
+
+        $beforeCount = PenerimaanBarang::where('pesanan_pembelian_id', $po->id)->count();
+
+        $response = $this->actingAs($user)->postJson('/api/v1/gudang/penerimaan-po/tolak', [
+            'pesanan_pembelian_id' => $po->id,
+            'nomor_surat_jalan'    => 'SJ-TOLAK-ZERO',
+            'alasan_penolakan'     => 'Mencoba menolak PO yang seluruh itemnya sudah terpenuhi.',
+        ]);
+
+        $response->assertStatus(422);
+        $this->assertSame($beforeCount, PenerimaanBarang::where('pesanan_pembelian_id', $po->id)->count());
+    }
 }

@@ -392,4 +392,46 @@ class PenerimaanPoTest extends TestCase
             ->call('savePenerimaan')
             ->assertHasNoErrors();
     }
+
+    public function test_seeded_partial_po_2026_115_has_remaining_quantity_and_completes_when_received(): void
+    {
+        $this->actingAs($this->user);
+
+        // Hapus PO-2026-115 dalam transaksi uji lalu jalankan seeder ulang untuk verifikasi konsistensi seeder.
+        $existingPo = PesananPembelian::where('kode', 'PO-2026-115')->first();
+        if ($existingPo) {
+            $rcvIds = $existingPo->penerimaanBarang()->pluck('id');
+            \App\Models\Persediaan\PergerakanStok::where('referensi_jenis', 'PENERIMAAN_PO')->whereIn('referensi_id', $rcvIds)->delete();
+            \App\Models\Pengadaan\PenerimaanBarangDetail::whereIn('penerimaan_barang_id', $rcvIds)->delete();
+            $existingPo->penerimaanBarang()->delete();
+            $existingPo->detail()->delete();
+            $existingPo->delete();
+        }
+
+        $this->seed(\Database\Seeders\Dummy\PengadaanDummySeeder::class);
+
+        $po = PesananPembelian::with(['detail', 'permintaanPengadaan'])->where('kode', 'PO-2026-115')->firstOrFail();
+        $this->assertSame('DITERIMA_SEBAGIAN', $po->status);
+        $this->assertCount(1, $po->detail);
+        $this->assertSame(50, (int) $po->detail->first()->jumlah_dipesan);
+        $this->assertSame(30, (int) $po->detail->first()->jumlah_diterima);
+
+        // Terima sisa 20 unit -> PO harus otomatis menjadi DITERIMA_LENGKAP dan PR menjadi SELESAI.
+        Livewire::test(PenerimaanPoIndex::class)
+            ->call('terima', $po->id)
+            ->assertSet('itemRows.0.sisa', 20)
+            ->set('nomor_surat_jalan', 'SJ-OM-2608/PARTIAL-12')
+            ->set('gudang_id', $this->gudang->id)
+            ->set('itemRows.0.jumlah_diterima', 20)
+            ->set('itemRows.0.jumlah_rusak', 0)
+            ->set('itemRows.0.nomor_batch', 'BATCH-OM-PARTIAL-2')
+            ->set('itemRows.0.lokasi_gudang_id', $this->lokasiGudang->id)
+            ->call('savePenerimaan')
+            ->assertHasNoErrors();
+
+        $po->refresh();
+        $this->assertSame('DITERIMA_LENGKAP', $po->status);
+        $this->assertSame(50, (int) $po->detail()->first()->jumlah_diterima);
+        $this->assertSame(StatusPermintaanPengadaan::Selesai->value, $po->permintaanPengadaan->fresh()->status);
+    }
 }
