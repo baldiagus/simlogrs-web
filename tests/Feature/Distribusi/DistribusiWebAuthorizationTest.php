@@ -492,4 +492,55 @@ class DistribusiWebAuthorizationTest extends TestCase
             ->call('showDetail', $reqB->id)
             ->assertOk();
     }
+
+    public function test_petugas_unit_does_not_see_alihkan_button_on_stok_ruangan(): void
+    {
+        StokRuangan::updateOrCreate(['unit_id' => $this->unitA->id, 'barang_id' => $this->barang->id], ['jumlah' => 5]);
+
+        $petugasUnit = $this->makeUser(['unit_id' => $this->unitA->id], [], 'petugas_unit');
+        $this->actingAs($petugasUnit);
+
+        Livewire::test(StokRuanganIndex::class)
+            ->assertOk()
+            ->assertSee('Ajukan Amprah Baru')
+            ->assertDontSee('Alihkan')
+            ->assertDontSee('/pengalihan-barang')
+            ->assertDontSee('Catat Pakai');
+    }
+
+    public function test_read_only_viewer_does_not_see_unauthorized_action_buttons_on_stok_ruangan(): void
+    {
+        StokRuangan::updateOrCreate(['unit_id' => $this->unitA->id, 'barang_id' => $this->barang->id], ['jumlah' => 0]);
+
+        $viewer = $this->makeUser(['unit_id' => $this->unitA->id], [
+            'view_any_layanan_unit::stok::ruangan',
+        ]);
+        $this->actingAs($viewer);
+
+        Livewire::test(StokRuanganIndex::class)
+            ->assertOk()
+            ->assertDontSee('Alihkan')
+            ->assertDontSee('Catat Pakai')
+            ->assertDontSee('Ajukan Amprah Baru')
+            ->assertDontSee('/pengalihan-barang')
+            ->assertDontSee('/permintaan-barang')
+            ->call('setTab', 'aset')
+            ->assertDontSee('Pinjam Aset Baru')
+            ->assertDontSee('Pengalihan Aset');
+    }
+
+    public function test_warehouse_user_with_transfer_permission_sees_alihkan_button(): void
+    {
+        $gudangUser = $this->makeUser(['gudang_id' => $this->gudangA->id], [
+            'view_any_gudang_stok::stok::batch',
+            'view_any_gudang_stok::pengalihan::barang',
+            'create_gudang_stok::pengalihan::barang',
+        ], 'petugas_gudang');
+        $this->actingAs($gudangUser);
+
+        Livewire::test(StokRuanganIndex::class)
+            ->assertOk()
+            ->assertSee('Pengalihan Barang')
+            ->assertSee('/pengalihan-barang');
+    }
 }

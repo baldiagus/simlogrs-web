@@ -83,29 +83,32 @@
                                     $ownsThisAset = $isGlobalAdmin
                                         || ($user?->unit_id && $ast->unit_id && (int) $user->unit_id === (int) $ast->unit_id)
                                         || ($user?->gudang_id && $ast->gudang_id && (int) $user->gudang_id === (int) $ast->gudang_id);
-                                    $canUbahStatus = $canUpdateStok && $ownsThisAset;
-                                    $canLaporThis = $canLaporServis && $ownsThisAset;
+                                    $canMutateAset = ! in_array($ast->status, ['DIPINJAM', 'DALAM_MAINTENANCE', 'DIHAPUSKAN']);
+                                    $canUbahStatus = $canUpdateStok && $ownsThisAset && $canMutateAset;
+                                    $canLaporThis = $canLaporServis && $ownsThisAset && $canMutateAset;
                                 @endphp
                                 @if ($ast->status === 'DALAM_MAINTENANCE')
                                     <flux:badge size="xs" color="amber" class="font-medium" title="Aset sedang dalam penanganan perbaikan oleh teknisi IPSRS">
                                         Dalam Servis IPSRS
                                     </flux:badge>
-                                @else
+                                @elseif ($canUbahStatus || $canLaporThis)
                                     <flux:dropdown position="bottom" align="end">
                                         <flux:button size="xs" variant="ghost" icon="ellipsis-horizontal" title="Menu Opsi" />
                                         <flux:menu class="min-w-44">
-                                            @if ($canUbahStatus && ! in_array($ast->status, ['DIPINJAM', 'DALAM_MAINTENANCE', 'DIHAPUSKAN']))
+                                            @if ($canUbahStatus)
                                                 <flux:menu.item wire:click="openUbahStatusAset({{ $ast->id }})" icon="pencil-square">
                                                     Ubah Status Operasional
                                                 </flux:menu.item>
                                             @endif
-                                            @if ($canLaporThis && ! in_array($ast->status, ['DIPINJAM', 'DALAM_MAINTENANCE', 'DIHAPUSKAN']))
+                                            @if ($canLaporThis)
                                                 <flux:menu.item wire:click="openLaporServis({{ $ast->id }})" icon="wrench">
                                                     Lapor Servis ke IPSRS
                                                 </flux:menu.item>
                                             @endif
                                         </flux:menu>
                                     </flux:dropdown>
+                                @else
+                                    <span class="text-xs text-zinc-400 dark:text-zinc-600">—</span>
                                 @endif
                             </flux:table.cell>
                         </flux:table.row>

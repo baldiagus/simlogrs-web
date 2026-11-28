@@ -57,20 +57,24 @@
                 @endphp
                 @if ($activeTab === 'bhp')
                     @if ($isWarehouseUser)
-                        <flux:button as="a" href="/{{ $portalSlug }}/pengalihan-barang" variant="primary" icon="arrows-right-left">
-                            Pengalihan Barang
-                        </flux:button>
-                    @else
+                        @if ($canPengalihanBarang)
+                            <flux:button as="a" href="/{{ $portalSlug }}/pengalihan-barang" variant="primary" icon="arrows-right-left">
+                                Pengalihan Barang
+                            </flux:button>
+                        @endif
+                    @elseif ($canAjukanAmprah)
                         <flux:button as="a" href="/{{ $portalSlug }}/permintaan-barang" variant="primary" icon="plus">
                             Ajukan Amprah Baru
                         </flux:button>
                     @endif
                 @else
                     @if ($isWarehouseUser)
-                        <flux:button as="a" href="/{{ $portalSlug }}/pengalihan-aset" variant="primary" icon="arrows-right-left">
-                            Pengalihan Aset
-                        </flux:button>
-                    @else
+                        @if ($canPengalihanAset)
+                            <flux:button as="a" href="/{{ $portalSlug }}/pengalihan-aset" variant="primary" icon="arrows-right-left">
+                                Pengalihan Aset
+                            </flux:button>
+                        @endif
+                    @elseif ($canPinjamAset)
                         <flux:button as="a" href="/{{ $portalSlug }}/peminjaman-aset" variant="primary" icon="plus">
                             Pinjam Aset Baru
                         </flux:button>

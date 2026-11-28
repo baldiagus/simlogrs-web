@@ -1,3 +1,10 @@
+            @php
+                $showBhpActionColumn = $isWarehouseUser
+                    ? $canPengalihanBarang
+                    : ($canCatatPakai || $canAjukanAmprah);
+                $bhpColSpan = 4 + ($canPickUnit ? 1 : 0) + ($showBhpActionColumn ? 1 : 0);
+            @endphp
+
             {{-- Tabel Persediaan Lokal Ruangan (BHP) --}}
             <flux:table bleed container:class="mt-4">
                 <flux:table.columns sticky>
@@ -8,7 +15,9 @@
                     @endif
                     <flux:table.column sortable :sorted="$sortBy === 'jumlah'" :direction="$sortDirection" wire:click="sort('jumlah')" class="text-right w-36">Sisa Fisik</flux:table.column>
                     <flux:table.column class="text-center w-32">Status</flux:table.column>
-                    <flux:table.column class="text-right w-44">Aksi</flux:table.column>
+                    @if ($showBhpActionColumn)
+                        <flux:table.column class="text-right w-44">Aksi</flux:table.column>
+                    @endif
                 </flux:table.columns>
 
                 <flux:table.rows>
@@ -62,48 +71,52 @@
                             </flux:table.cell>
 
                             {{-- Aksi --}}
-                            <flux:table.cell class="text-right">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    @if (! $isWarehouseUser && $canCatatPakai)
-                                        @if (! $isHabis)
-                                            <flux:button
-                                                wire:click="openCatatPemakaian({{ $stok->id }})"
-                                                size="xs"
-                                                variant="primary"
-                                                icon="minus-circle"
-                                                title="Catat Pemakaian"
-                                            >
-                                                Catat Pakai
-                                            </flux:button>
-                                        @else
+                            @if ($showBhpActionColumn)
+                                <flux:table.cell class="text-right">
+                                    <div class="flex items-center justify-end gap-1.5">
+                                        @if (! $isWarehouseUser)
+                                            @if (! $isHabis && $canCatatPakai)
+                                                <flux:button
+                                                    wire:click="openCatatPemakaian({{ $stok->id }})"
+                                                    size="xs"
+                                                    variant="primary"
+                                                    icon="minus-circle"
+                                                    title="Catat Pemakaian"
+                                                >
+                                                    Catat Pakai
+                                                </flux:button>
+                                            @elseif ($isHabis && $canAjukanAmprah)
+                                                <flux:button
+                                                    as="a"
+                                                    href="/{{ \App\Support\Portal\PortalResolver::resolve() }}/permintaan-barang"
+                                                    size="xs"
+                                                    variant="danger"
+                                                    icon="arrow-up-tray"
+                                                    title="Stok Habis - Ajukan Amprah"
+                                                >
+                                                    Amprah
+                                                </flux:button>
+                                            @else
+                                                <span class="text-xs text-zinc-400 dark:text-zinc-600">—</span>
+                                            @endif
+                                        @elseif ($canPengalihanBarang)
                                             <flux:button
                                                 as="a"
-                                                href="/{{ \App\Support\Portal\PortalResolver::resolve() }}/permintaan-barang"
+                                                href="/{{ \App\Support\Portal\PortalResolver::resolve() }}/pengalihan-barang"
                                                 size="xs"
-                                                variant="danger"
-                                                icon="arrow-up-tray"
-                                                title="Stok Habis - Ajukan Amprah"
+                                                variant="ghost"
+                                                icon="arrows-right-left"
+                                                title="Pengalihan Stok Gudang"
                                             >
-                                                Amprah
+                                                Alihkan
                                             </flux:button>
                                         @endif
-                                    @else
-                                        <flux:button
-                                            as="a"
-                                            href="/{{ \App\Support\Portal\PortalResolver::resolve() }}/pengalihan-barang"
-                                            size="xs"
-                                            variant="ghost"
-                                            icon="arrows-right-left"
-                                            title="Pengalihan Stok Gudang"
-                                        >
-                                            Alihkan
-                                        </flux:button>
-                                    @endif
-                                </div>
-                            </flux:table.cell>
+                                    </div>
+                                </flux:table.cell>
+                            @endif
                         </flux:table.row>
                     @empty
-                        <x-ui.empty-state message="Belum ada persediaan barang yang tercatat di lemari ruangan ini. Lakukan amprah dan konfirmasi terima barang terlebih dahulu." cols="7" />
+                        <x-ui.empty-state message="Belum ada persediaan barang yang tercatat di lemari ruangan ini. Lakukan amprah dan konfirmasi terima barang terlebih dahulu." :cols="$bhpColSpan" />
                     @endforelse
                 </flux:table.rows>
             </flux:table>

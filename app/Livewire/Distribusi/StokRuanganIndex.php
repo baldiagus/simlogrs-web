@@ -349,6 +349,23 @@ class StokRuanganIndex extends Component
             ? 'Monitoring fisik persediaan barang dan sarana inventaris yang berada di fasilitas gudang ini.'
             : 'Monitoring sisa fisik persediaan BHP dan sarana inventaris yang ditempatkan di ruangan.';
 
+        $canAjukanAmprah = (bool) (
+            $user?->can('create_layanan_unit::permintaan::barang')
+            && $user?->canAny(['view_any_layanan_unit::permintaan::barang', 'view_layanan_unit::permintaan::barang'])
+        );
+        $canPengalihanBarang = ($isGlobalAdmin || $isWarehouseUser) && (bool) (
+            $user?->can('create_gudang_stok::pengalihan::barang')
+            && $user?->canAny(['view_any_gudang_stok::pengalihan::barang', 'view_gudang_stok::pengalihan::barang'])
+        );
+        $canPengalihanAset = (bool) (
+            $user?->can('create_layanan_unit::pengalihan::aset')
+            && $user?->canAny(['view_any_layanan_unit::pengalihan::aset', 'view_layanan_unit::pengalihan::aset'])
+        );
+        $canPinjamAset = (bool) (
+            $user?->can('create_layanan_unit::peminjaman::aset')
+            && $user?->canAny(['view_any_layanan_unit::peminjaman::aset', 'view_layanan_unit::peminjaman::aset'])
+        );
+
         return view('livewire.distribusi.stok-ruangan-index', [
             'activeTab'           => $this->activeTab,
             'daftarStok'          => $daftarStok,
@@ -359,6 +376,10 @@ class StokRuanganIndex extends Component
             'canCatatPakai'       => $this->canUpdateStok() && ($isGlobalAdmin || $isRoomUser),
             'canUpdateStok'       => $this->canUpdateStok(),
             'canLaporServis'      => $this->canLaporServis(),
+            'canAjukanAmprah'     => $canAjukanAmprah,
+            'canPengalihanBarang' => $canPengalihanBarang,
+            'canPengalihanAset'   => $canPengalihanAset,
+            'canPinjamAset'       => $canPinjamAset,
             'isWarehouseUser'     => $isWarehouseUser,
             'isRoomUser'          => $isRoomUser,
             'userUnitId'          => $user?->unit_id,
