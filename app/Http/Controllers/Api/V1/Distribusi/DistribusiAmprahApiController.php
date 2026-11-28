@@ -29,6 +29,10 @@ class DistribusiAmprahApiController extends ApiController
      */
     public function katalogBarang(Request $request): JsonResponse
     {
+        $request->validate([
+            'tipe' => 'nullable|in:ASET,BARANG',
+            'page' => 'nullable|integer|min:1',
+        ]);
         $cari = $request->query('cari');
         $hasExplicitGudang = $request->has('gudang_id') && !empty($request->query('gudang_id'));
         $gudangId = $hasExplicitGudang ? (int) $request->query('gudang_id') : null;
@@ -36,6 +40,8 @@ class DistribusiAmprahApiController extends ApiController
         $barangs = Barang::query()
             ->whereIn('tipe', ['HABIS_PAKAI', 'SPAREPART', 'ASET'])
             ->where('status', 'AKTIF')
+            ->when($request->query('tipe') === 'ASET', fn ($q) => $q->where('tipe', 'ASET'))
+            ->when($request->query('tipe') === 'BARANG', fn ($q) => $q->whereIn('tipe', ['HABIS_PAKAI', 'SPAREPART']))
             ->with(['kategori:id,nama', 'satuan:id,nama', 'merek:id,nama'])
             ->when($cari, function ($q) use ($cari) {
                 $q->where(function ($sub) use ($cari) {
@@ -43,6 +49,8 @@ class DistribusiAmprahApiController extends ApiController
                         ->orWhere('kode', 'like', "%{$cari}%");
                 });
             })
+            ->orderBy('nama')->orderBy('id')
+            ->offset(((int) $request->query('page', 1) - 1) * 50)
             ->limit(50)
             ->get()
             ->map(function ($b) use ($hasExplicitGudang, $gudangId) {
