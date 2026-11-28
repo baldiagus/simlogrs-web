@@ -9,6 +9,7 @@ use App\Livewire\Concerns\HasTableFilters;
 use App\Livewire\Concerns\HasToast;
 use App\Livewire\Distribusi\Concerns\AuthorizesDistribusiScope;
 use App\Models\Distribusi\PermintaanDistribusi;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -172,7 +173,7 @@ class ApprovalPermintaanIndex extends Component
     }
 
     /**
-     * Tahap Meja 1 (Kepala Ruangan): role kepala_unit dan permission update; super_admin/admin_logistik global.
+     * Tahap Meja 1 (Kepala Ruangan / Kepala Teknisi): role pimpinan unit dan permission update; super_admin/admin_logistik global.
      */
     protected function canApproveKaru(): bool
     {
@@ -180,7 +181,7 @@ class ApprovalPermintaanIndex extends Component
 
         return (bool) ($user
             && $user->can('update_layanan_unit::approval::karu')
-            && ($this->isGlobalOperator() || $user->hasRole('kepala_unit')));
+            && ($this->isGlobalOperator() || FacilityApprover::hasLeaderRole($user, 'RUANGAN')));
     }
 
     /**

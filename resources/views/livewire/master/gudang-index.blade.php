@@ -53,7 +53,16 @@
                                 {{ $item->jenis }}
                             </span>
                         </flux:table.cell>
-                        <flux:table.cell class="text-zinc-500" style="white-space: normal;">{{ $item->kepalaGudang?->nama ?? $item->penanggung_jawab ?? '-' }}</flux:table.cell>
+                        <flux:table.cell class="text-zinc-500" style="white-space: normal;">
+                            <div>{{ $item->kepalaGudang?->nama ?? $item->penanggung_jawab ?? '-' }}</div>
+                            @if ($item->status === 'AKTIF' && ! in_array((int) $item->id, $gudangIdsWithApprover ?? [], true))
+                                <div class="mt-1">
+                                    <flux:badge size="sm" color="amber" title="Gudang aktif ini belum memiliki user aktif ber-role Kepala Gudang untuk otorisasi transaksi.">
+                                        Tanpa Kepala Gudang
+                                    </flux:badge>
+                                </div>
+                            @endif
+                        </flux:table.cell>
                         <flux:table.cell class="text-zinc-500" style="white-space: normal;">{{ $item->lokasi_gedung ?? '-' }}</flux:table.cell>
                         <flux:table.cell class="text-center">
                             <x-ui.status-badge :status="$item->status" />

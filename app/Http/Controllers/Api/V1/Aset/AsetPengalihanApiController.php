@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\Concerns\FormatsPengalihanAset;
 use App\Models\Aset\Aset;
 use App\Models\Aset\PengalihanAset;
 use App\Models\Master\Unit;
+use App\Support\Auth\FacilityApprover;
 use App\Support\Auth\PengalihanAccess;
 use App\Services\Aset\PengalihanAsetService;
 use Exception;
@@ -57,6 +58,7 @@ class AsetPengalihanApiController extends ApiController
         $assets = Aset::with(['barang.kategori', 'barang.satuan', 'unit', 'gudang'])
             ->whereIn('status', StatusAset::dapatDialihkan())
             ->whereNotIn('kondisi', ['RUSAK_BERAT', 'DIHAPUSKAN'])
+            ->tap(fn ($sub) => FacilityApprover::scopeAsetProviderHasApprover($sub, 'update_layanan_unit::pengalihan::aset'))
             ->whereDoesntHave('permintaanMaintenance', function ($sub) {
                 $sub->whereNotIn('status', ['SELESAI', 'DITOLAK', 'DIBATALKAN']);
             })

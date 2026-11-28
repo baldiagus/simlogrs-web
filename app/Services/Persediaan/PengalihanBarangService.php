@@ -8,6 +8,7 @@ use App\Models\Persediaan\PengalihanBarangDetail;
 use App\Models\Persediaan\PergerakanStok;
 use App\Models\Persediaan\StokBatch;
 use App\Models\Distribusi\StokRuangan;
+use App\Support\Auth\FacilityApprover;
 use App\Support\Generator\CodeGenerator;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -73,6 +74,10 @@ class PengalihanBarangService
         }
         if ($tipeAsal === 'RUANGAN' && $tipeTujuan === 'RUANGAN' && (int) $unitAsalId === (int) $unitTujuanId) {
             throw new InvalidArgumentException('Unit asal dan tujuan pengalihan tidak boleh sama.');
+        }
+
+        if ($tipeAsal === 'GUDANG' && ! FacilityApprover::gudangHasApprover($gudangAsalId ? (int) $gudangAsalId : null, 'update_gudang_stok::pengalihan::barang')) {
+            throw new InvalidArgumentException('Gudang asal belum memiliki Kepala Gudang aktif untuk mengotorisasi pengalihan barang.');
         }
 
         return $data;

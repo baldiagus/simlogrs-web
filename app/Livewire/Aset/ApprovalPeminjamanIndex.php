@@ -12,6 +12,7 @@ use App\Livewire\Concerns\HasToast;
 use App\Models\Aset\PermintaanPeminjaman;
 use App\Services\Aset\PeminjamanAsetService;
 use App\Models\Aset\Aset;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -398,12 +399,22 @@ class ApprovalPeminjamanIndex extends Component
 
         $pageTitle = $this->getPageTitle();
 
+        $penyediaApprovers = $this->selectedPinjam
+            ? FacilityApprover::approverNamesForFacility(
+                (string) $this->selectedPinjam->tipe_penyedia,
+                $this->selectedPinjam->unit_penyedia_id,
+                $this->selectedPinjam->gudang_penyedia_id,
+                'update_layanan_unit::approval::peminjaman'
+            )
+            : [];
+
         return view('livewire.aset.approval-peminjaman-index', [
             'daftarPermintaan'     => $daftarPermintaan,
             'pageTitle'            => $pageTitle,
             'isGlobalAdmin'        => $isGlobalAdmin,
             'izin'                 => $this->izinPeminjaman($daftarPermintaan),
             'izinSelected'         => $this->selectedPinjam ? $this->izinPeminjaman([$this->selectedPinjam])[$this->selectedPinjam->id] : null,
+            'penyediaApprovers'    => $penyediaApprovers,
             'countMenunggu'        => $countMenunggu,
             'countSemua'           => $countSemua,
             'countSiapSerahTerima' => $countSiapSerahTerima,

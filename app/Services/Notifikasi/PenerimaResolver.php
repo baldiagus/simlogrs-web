@@ -3,6 +3,7 @@
 namespace App\Services\Notifikasi;
 
 use App\Models\User;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -18,10 +19,10 @@ class PenerimaResolver
         return User::query()->where('status', 'AKTIF');
     }
 
-    /** Kepala unit (Karu) pada unit tertentu. @return list<int> */
+    /** Kepala unit / kepala teknisi (pimpinan ruangan) pada unit tertentu. @return list<int> */
     public function karuUnit(int $unitId): array
     {
-        return $this->aktif()->role('kepala_unit')->where('unit_id', $unitId)->pluck('id')->all();
+        return $this->aktif()->role(FacilityApprover::ROLE_KEPALA_UNIT)->where('unit_id', $unitId)->pluck('id')->all();
     }
 
     /** Kepala gudang pada gudang tertentu. @return list<int> */

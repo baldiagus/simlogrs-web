@@ -79,6 +79,12 @@
                                                 <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                                                     Tersedia: <strong>{{ $p['jumlah'] }} unit</strong> (Kode: {{ $p['kode_asets'] }})
                                                 </div>
+                                                @if (! empty($p['kepala_nama']))
+                                                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                                                        {{ $p['tipe'] === 'GUDANG' ? 'Kepala Gudang' : 'Kepala Unit' }}:
+                                                        <span class="font-medium text-zinc-700 dark:text-zinc-300">{{ $p['kepala_nama'] }}</span>
+                                                    </div>
+                                                @endif
                                                 @if ($p['is_own'])
                                                     <div class="text-xs text-amber-700 dark:text-amber-300 font-medium mt-0.5">
                                                         Ruangan Anda sendiri (tidak dapat meminjam ke ruangan sendiri)

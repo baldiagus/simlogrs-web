@@ -258,13 +258,9 @@ class PengalihanAsetIndex extends Component
         );
 
         // 2. Wewenang Fasilitas Asal Pemilik Aset
-        $isGlobalAdmin = (bool) ($user && $user->hasRole(['super_admin', 'admin_logistik']));
-        $isOriginOwner = ($transfer->tipe_asal === 'RUANGAN' && $user?->unit_id && (int) $user->unit_id === (int) $transfer->unit_asal_id && $user->hasRole('kepala_unit') && $user->can('update_layanan_unit::pengalihan::aset'))
-            || ($transfer->tipe_asal === 'GUDANG' && $user?->gudang_id && (int) $user->gudang_id === (int) $transfer->gudang_asal_id && $user->hasRole('kepala_gudang') && $user->can('update_layanan_unit::pengalihan::aset'));
-
-        abort_unless(
-            $isGlobalAdmin || $isOriginOwner,
-            403,
+        $this->authorizePengalihan(
+            $transfer,
+            'otorisasi',
             'Hanya fasilitas asal pemilik aset yang berhak melakukan otorisasi pelepasan aset.'
         );
 

@@ -22,6 +22,17 @@
                                 Gudang: {{ $selectedPinjam->gudangPenyedia?->nama ?? '-' }}
                             @endif
                         </div>
+                        <div class="text-[11px] mt-0.5">
+                            @php
+                                $labelKepala = $selectedPinjam->tipe_penyedia === 'GUDANG' ? 'Kepala Gudang' : 'Kepala Unit';
+                            @endphp
+                            @if (! empty($penyediaApprovers))
+                                <span class="text-zinc-500 dark:text-zinc-400">{{ $labelKepala }}:</span>
+                                <span class="font-medium text-zinc-700 dark:text-zinc-300">{{ implode(', ', $penyediaApprovers) }}</span>
+                            @else
+                                <span class="text-amber-600 dark:text-amber-400 font-medium">Belum ada {{ $labelKepala }} aktif</span>
+                            @endif
+                        </div>
                     </div>
 
                     <div class="p-3 bg-zinc-50 dark:bg-zinc-800/50 rounded-lg">

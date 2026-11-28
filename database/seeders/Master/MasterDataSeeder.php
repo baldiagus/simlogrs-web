@@ -400,9 +400,9 @@ class MasterDataSeeder extends Seeder
             ['kode' => 'AST-2026-026', 'seri' => 'KLK-FRM-01',      'brg' => 'BRG-2026-077', 'unit' => $unitFarmasi, 'gudang' => null,     'rak' => null,       'tgl' => '2026-01-15', 'nilai' => 6500000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
             ['kode' => 'AST-2026-027', 'seri' => 'PC-FRM-01',       'brg' => 'BRG-2026-089', 'unit' => $unitFarmasi, 'gudang' => null,     'rak' => null,       'tgl' => '2026-02-01', 'nilai' => 9800000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
 
-            // Direksi, SPI & Administrasi
-            ['kode' => 'AST-2026-003', 'seri' => 'PRINTER-MJN-1',   'brg' => 'BRG-2026-002', 'unit' => $unitDireksi, 'gudang' => null,     'rak' => null,       'tgl' => '2026-01-20', 'nilai' => 2300000,  'kondisi' => 'BAIK', 'status' => 'TERSEDIA'],
-            ['kode' => 'AST-2026-004', 'seri' => 'PRINTER-AUD-1',   'brg' => 'BRG-2026-002', 'unit' => $unitSpi,     'gudang' => null,     'rak' => null,       'tgl' => '2026-02-05', 'nilai' => 2300000,  'kondisi' => 'BAIK', 'status' => 'TERSEDIA'],
+            // Direksi, SPI & Administrasi (unit eksekutif/audit: digunakan operasional, bukan untuk dipinjam umum)
+            ['kode' => 'AST-2026-003', 'seri' => 'PRINTER-MJN-1',   'brg' => 'BRG-2026-002', 'unit' => $unitDireksi, 'gudang' => null,     'rak' => null,       'tgl' => '2026-01-20', 'nilai' => 2300000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
+            ['kode' => 'AST-2026-004', 'seri' => 'PRINTER-AUD-1',   'brg' => 'BRG-2026-002', 'unit' => $unitSpi,     'gudang' => null,     'rak' => null,       'tgl' => '2026-02-05', 'nilai' => 2300000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
             ['kode' => 'AST-2026-028', 'seri' => 'PC-LOG-01',       'brg' => 'BRG-2026-089', 'unit' => $unitLogistik,'gudang' => null,     'rak' => null,       'tgl' => '2026-01-10', 'nilai' => 9800000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
             ['kode' => 'AST-2026-029', 'seri' => 'PRT-LOG-01',      'brg' => 'BRG-2026-063', 'unit' => $unitLogistik,'gudang' => null,     'rak' => null,       'tgl' => '2026-01-10', 'nilai' => 3100000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],
             ['kode' => 'AST-2026-030', 'seri' => 'AC-IPSRS-01',     'brg' => 'BRG-2026-075', 'unit' => $unitIpsrs,   'gudang' => null,     'rak' => null,       'tgl' => '2026-01-15', 'nilai' => 8200000,  'kondisi' => 'BAIK', 'status' => 'DIGUNAKAN'],

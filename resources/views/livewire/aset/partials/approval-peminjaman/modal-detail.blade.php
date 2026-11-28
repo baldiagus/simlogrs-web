@@ -31,6 +31,17 @@
                                 Ruangan: {{ $selectedPinjam->unitPenyedia?->nama ?? '-' }}
                             @endif
                         </div>
+                        <div class="text-[11px] mt-0.5">
+                            @php
+                                $labelKepala = $selectedPinjam->tipe_penyedia === 'GUDANG' ? 'Kepala Gudang' : 'Kepala Unit';
+                            @endphp
+                            @if (! empty($penyediaApprovers))
+                                <span class="text-zinc-500 dark:text-zinc-400">{{ $labelKepala }}:</span>
+                                <span class="font-medium text-zinc-700 dark:text-zinc-300">{{ implode(', ', $penyediaApprovers) }}</span>
+                            @else
+                                <span class="text-amber-600 dark:text-amber-400 font-medium">Belum ada {{ $labelKepala }} aktif</span>
+                            @endif
+                        </div>
                     </div>
 
                     <div>
@@ -165,6 +176,11 @@
                                 Serah Terima Fisik
                             </flux:button>
                         @endif
+                    </div>
+                @elseif (in_array($selectedPinjam->status, [\App\Enums\Aset\StatusPeminjaman::Diajukan->value, \App\Enums\Aset\StatusPeminjaman::Disetujui->value], true))
+                    <div class="flex items-start gap-2 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
+                        <flux:icon.information-circle class="size-4 shrink-0 mt-0.5 text-zinc-400" />
+                        <span>Mode lihat saja — otorisasi atau serah terima hanya dapat dilakukan oleh Kepala Unit/Kepala Gudang fasilitas penyedia aktif atau Admin Logistik.</span>
                     </div>
                 @endif
             </div>

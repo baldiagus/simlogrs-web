@@ -15,6 +15,7 @@ use App\Models\Distribusi\PermintaanDistribusi;
 use App\Models\Distribusi\PermintaanDistribusiDetail;
 use App\Models\Persediaan\StokBatch;
 use App\Models\Master\Unit;
+use App\Support\Auth\FacilityApprover;
 use App\Support\Generator\CodeGenerator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -140,6 +141,15 @@ class PermintaanBarangIndex extends Component
         // Hanya Kepala Unit / Kepala Teknisi (role + permission otorisasi karu) untuk unitnya sendiri yang melewati Meja 1
         $directToGudang = $user->bolehLangsungKeGudang()
             && $this->inUnitScope($this->unit_id);
+
+        if (! $directToGudang && ! FacilityApprover::unitHasApprover((int) $this->unit_id, 'update_layanan_unit::approval::karu')) {
+            $this->addError('unit_id', 'Unit pemohon belum memiliki Kepala Unit/Kepala Teknisi aktif untuk otorisasi Meja 1.');
+            return;
+        }
+        if (! FacilityApprover::gudangHasApprover((int) $this->gudang_id, 'update_gudang_stok::distribusi::approval')) {
+            $this->addError('gudang_id', 'Gudang tujuan belum memiliki Kepala Gudang aktif untuk otorisasi Meja 2.');
+            return;
+        }
         $initialStatus  = $directToGudang ? StatusPermintaanDistribusi::DisetujuiKaru->value : StatusPermintaanDistribusi::Diajukan->value;
         $disetujuiOleh  = $directToGudang ? $user->id : null;
 

@@ -6,6 +6,7 @@ use App\Enums\Pengadaan\StatusPermintaanPengadaan;
 use App\Http\Controllers\Api\ApiController;
 use App\Models\Distribusi\PermintaanDistribusi;
 use App\Models\Pengadaan\PermintaanPengadaan;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -98,7 +99,7 @@ class ApprovalController extends ApiController
      */
     private function antreanAmprah($user)
     {
-        $isKaruOnly = $user && ($user->hasRole('kepala_unit') || $user->unit_id) && ! $user->hasRole(['super_admin', 'admin_logistik', 'kepala_gudang']);
+        $isKaruOnly = $user && (FacilityApprover::hasLeaderRole($user, 'RUANGAN') || $user->unit_id) && ! $user->hasRole(['super_admin', 'admin_logistik', 'kepala_gudang']);
         $isGudangRole = $user && ($user->hasRole(['kepala_gudang', 'petugas_gudang']) || $user->gudang_id) && ! $user->hasRole(['super_admin', 'admin_logistik']);
         $isAdminLogistik = $user && $user->hasRole('admin_logistik') && ! $user->hasRole('super_admin');
         $isSuperAdmin = $user && $user->hasRole('super_admin');
@@ -162,7 +163,7 @@ class ApprovalController extends ApiController
 
         $canApprove = $user && (
             $user->hasRole(['super_admin', 'admin_logistik']) ||
-            ($user->can('update_pengadaan::permintaan::pengadaan') && $user->hasRole(['kepala_unit', 'kepala_gudang'])) ||
+            ($user->can('update_pengadaan::permintaan::pengadaan') && $user->hasRole([...FacilityApprover::ROLE_KEPALA_UNIT, ...FacilityApprover::ROLE_KEPALA_GUDANG])) ||
             ($user->hasRole('pengadaan') || $user->can('create_pengadaan::pesanan::pembelian'))
         );
 
@@ -207,7 +208,7 @@ class ApprovalController extends ApiController
             return null;
         }
 
-        if ($user->hasRole('kepala_unit') && (! $user->unit_id || (int) $user->unit_id !== (int) $pr->unit_id)) {
+        if (FacilityApprover::hasLeaderRole($user, 'RUANGAN') && (! $user->unit_id || (int) $user->unit_id !== (int) $pr->unit_id)) {
             return $this->jsonError('Anda hanya berhak mengesahkan atau menolak permintaan pengadaan dari unit ruangan Anda sendiri.', 403);
         }
 
@@ -243,7 +244,7 @@ class ApprovalController extends ApiController
      */
     private function setujuiPr(Request $request, $user, PermintaanPengadaan $pr): JsonResponse
     {
-        if ($user->hasRole('pengadaan') && ! $user->hasRole(['super_admin', 'admin_logistik', 'kepala_unit', 'kepala_gudang'])) {
+        if ($user->hasRole('pengadaan') && ! $user->hasRole(['super_admin', 'admin_logistik', ...FacilityApprover::ROLE_KEPALA_UNIT, ...FacilityApprover::ROLE_KEPALA_GUDANG])) {
             return $this->jsonError('Bagian Pengadaan tidak memiliki wewenang untuk menyetujui pengajuan PR ruangan. Otorisasi persetujuan tersebut adalah wewenang Kepala Ruangan / Kepala Gudang.', 403);
         }
         if ($pr->status !== StatusPermintaanPengadaan::Diajukan->value) {
@@ -346,7 +347,7 @@ class ApprovalController extends ApiController
             return $this->jsonError('Kepala Gudang tidak berwenang mengesahkan pengajuan Meja 1. Permohonan harus disetujui oleh Kepala Ruangan pemohon terlebih dahulu.', 403);
         }
 
-        if (! $user->can('update_layanan_unit::approval::karu') || ! $user->hasRole(['kepala_unit', 'super_admin', 'admin_logistik'])) {
+        if (! $user->can('update_layanan_unit::approval::karu') || ! $user->hasRole([...FacilityApprover::ROLE_KEPALA_UNIT, 'super_admin', 'admin_logistik'])) {
             return $this->jsonError('Anda tidak memiliki wewenang mengesahkan permohonan ruangan ini.', 403);
         }
 

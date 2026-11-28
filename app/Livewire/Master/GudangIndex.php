@@ -8,6 +8,7 @@ use App\Livewire\Concerns\HasTableFilters;
 use App\Livewire\Concerns\HasToast;
 use App\Models\User;
 use App\Models\Master\Gudang;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -269,6 +270,7 @@ class GudangIndex extends Component
         return view('livewire.master.gudang-index', [
             'items' => $items,
             'daftarPengguna' => $daftarPengguna,
+            'gudangIdsWithApprover' => FacilityApprover::gudangIdsWithApprover(),
             'editingId' => $this->editingId,
             'sortBy' => $this->sortBy,
             'sortDirection' => $this->sortDirection,

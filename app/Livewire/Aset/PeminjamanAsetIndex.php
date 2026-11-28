@@ -16,6 +16,7 @@ use App\Models\Aset\Aset;
 use App\Models\Master\Gudang;
 use App\Models\Aset\PermintaanPeminjaman;
 use App\Models\Master\Unit;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -180,6 +181,12 @@ class PeminjamanAsetIndex extends Component
             $this->toast("Aset '{$aset->kode_aset}' sedang dalam laporan pemeliharaan/perbaikan IPSRS dan tidak dapat dipinjam.", 'warning');
             return;
         }
+
+        $tipePenyediaAset = $aset->unit_id ? 'RUANGAN' : 'GUDANG';
+        if (! FacilityApprover::facilityHasApprover($tipePenyediaAset, $aset->unit_id, $aset->gudang_id, 'update_layanan_unit::approval::peminjaman')) {
+            $this->toast('Fasilitas penyedia aset ini belum memiliki Kepala Unit/Kepala Gudang aktif untuk melakukan otorisasi peminjaman.', 'warning');
+            return;
+        }
         $this->resetPinjamForm();
         $this->selected_barang_id = $aset->barang_id;
         $key = $aset->unit_id ? "RUANGAN_{$aset->unit_id}" : "GUDANG_{$aset->gudang_id}";
@@ -280,27 +287,35 @@ class PeminjamanAsetIndex extends Component
             'quantity.max'      => "Jumlah unit melebihi stok tersedia (maksimal {$availableCount} unit).",
         ]);
 
+        if (! FacilityApprover::facilityHasApprover($this->tipe_penyedia, $this->unit_penyedia_id, $this->gudang_penyedia_id, 'update_layanan_unit::approval::peminjaman')) {
+            $this->addError('selected_penyedia_key', 'Unit/gudang penyedia ini belum memiliki Kepala Unit/Kepala Gudang aktif untuk melakukan otorisasi peminjaman.');
+            return;
+        }
+
         $allocatedAssets = $assetsQuery->take($this->quantity)->get();
         if ($allocatedAssets->isEmpty()) {
             $this->addError('selected_aset_id', 'Aset yang dipilih tidak tersedia atau tidak berada pada lokasi penyedia.');
             return;
         }
 
+        $allocatedIds = $allocatedAssets->pluck('id');
+        $firstAsset = $allocatedAssets->first();
+
         // Kunci integritas: periksa apakah aset sedang dalam transaksi peminjaman aktif lain
         $isSedangDipinjam = PermintaanPeminjaman::whereIn('status', StatusPeminjaman::aktif())
-            ->whereHas('detail', fn ($d) => $d->where('aset_id', $aset->id))
+            ->whereHas('detail', fn ($d) => $d->whereIn('aset_id', $allocatedIds))
             ->exists();
 
         if ($isSedangDipinjam) {
-            $this->addError('selected_aset_id', "Aset '{$aset->kode_aset}' ({$aset->barang?->nama}) sedang dalam proses pengajuan atau sedang aktif dipinjam oleh unit lain.");
+            $this->addError('selected_aset_id', "Aset '{$firstAsset->kode_aset}' ({$firstAsset->barang?->nama}) sedang dalam proses pengajuan atau sedang aktif dipinjam oleh unit lain.");
             return;
         }
 
-        $isMaintenance = \App\Models\Ipsrs\PermintaanMaintenance::where('aset_id', $aset->id)
+        $isMaintenance = \App\Models\Ipsrs\PermintaanMaintenance::whereIn('aset_id', $allocatedIds)
             ->whereNotIn('status', ['SELESAI', 'DIBATALKAN'])
             ->exists();
-        if ($isMaintenance || $aset->status === StatusAset::DalamMaintenance->value) {
-            $this->addError('selected_aset_id', "Aset '{$aset->kode_aset}' ({$aset->barang?->nama}) sedang dalam penanganan perbaikan/pemeliharaan IPSRS dan tidak dapat dipinjam.");
+        if ($isMaintenance || $allocatedAssets->contains(fn ($a) => $a->status === StatusAset::DalamMaintenance->value)) {
+            $this->addError('selected_aset_id', "Aset '{$firstAsset->kode_aset}' ({$firstAsset->barang?->nama}) sedang dalam penanganan perbaikan/pemeliharaan IPSRS dan tidak dapat dipinjam.");
             return;
         }
         if ($this->tipe_penyedia === 'RUANGAN' && $this->unit_penyedia_id === $unitPeminjamId) {
@@ -370,6 +385,15 @@ class PeminjamanAsetIndex extends Component
         $daftarBarangAsetTersedia = $this->getDaftarBarangAsetTersedia();
         $daftarPenyediaAset = $this->getPenyediaAsetList();
 
+        $penyediaApprovers = $this->selectedPinjam
+            ? FacilityApprover::approverNamesForFacility(
+                (string) $this->selectedPinjam->tipe_penyedia,
+                $this->selectedPinjam->unit_penyedia_id,
+                $this->selectedPinjam->gudang_penyedia_id,
+                'update_layanan_unit::approval::peminjaman'
+            )
+            : [];
+
         return view('livewire.aset.peminjaman-aset-index', [
             'activeTab'               => $this->activeTab,
             'filterStatus'            => $this->filterStatus,
@@ -379,6 +403,7 @@ class PeminjamanAsetIndex extends Component
             'showPinjamModal'         => $this->showPinjamModal,
             'showDetailModal'         => $this->showDetailModal,
             'selectedPinjam'          => $this->selectedPinjam,
+            'penyediaApprovers'       => $penyediaApprovers,
             'tipe_penyedia'           => $this->tipe_penyedia,
             'unit_penyedia_id'        => $this->unit_penyedia_id,
             'gudang_penyedia_id'      => $this->gudang_penyedia_id,

@@ -8,6 +8,7 @@ use App\Livewire\Concerns\HasTableFilters;
 use App\Livewire\Concerns\HasToast;
 use App\Models\User;
 use App\Models\Master\Unit;
+use App\Support\Auth\FacilityApprover;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
@@ -267,6 +268,7 @@ class UnitIndex extends Component
         return view('livewire.master.unit-index', [
             'items' => $items,
             'daftarPengguna' => $daftarPengguna,
+            'unitIdsWithApprover' => FacilityApprover::unitIdsWithApprover(),
             'editingId' => $this->editingId,
             'sortBy' => $this->sortBy,
             'sortDirection' => $this->sortDirection,

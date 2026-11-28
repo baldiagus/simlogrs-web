@@ -11,6 +11,7 @@ use App\Models\Master\Gudang;
 use App\Models\Aset\PengalihanAset;
 use App\Models\Aset\PengalihanAsetDetail;
 use App\Models\Master\Unit;
+use App\Support\Auth\FacilityApprover;
 
 trait HasPenyediaPengalihan
 {
@@ -42,6 +43,7 @@ trait HasPenyediaPengalihan
         $constraint = function ($q) use ($ownUnitId, $ownGudangId) {
             $q->whereIn('status', StatusAset::dapatDialihkan())
                 ->whereNotIn('kondisi', ['RUSAK_BERAT', 'DIHAPUSKAN'])
+                ->tap(fn ($sub) => FacilityApprover::scopeAsetProviderHasApprover($sub, 'update_layanan_unit::pengalihan::aset'))
                 ->whereDoesntHave('permintaanMaintenance', function ($sub) {
                     $sub->whereNotIn('status', ['SELESAI', 'DIBATALKAN']);
                 })
@@ -79,6 +81,7 @@ trait HasPenyediaPengalihan
         $assets = Aset::where('barang_id', $this->selected_barang_id)
             ->whereIn('status', StatusAset::dapatDialihkan())
             ->whereNotIn('kondisi', ['RUSAK_BERAT', 'DIHAPUSKAN'])
+            ->tap(fn ($sub) => FacilityApprover::scopeAsetProviderHasApprover($sub, 'update_layanan_unit::pengalihan::aset'))
             ->whereDoesntHave('permintaanMaintenance', function ($sub) {
                 $sub->whereNotIn('status', ['SELESAI', 'DIBATALKAN']);
             })

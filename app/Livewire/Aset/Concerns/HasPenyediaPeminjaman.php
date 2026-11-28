@@ -7,6 +7,7 @@ use App\Enums\Aset\StatusPeminjaman;
 use App\Models\Aset\Aset;
 use App\Models\Master\Barang;
 use App\Models\Aset\PermintaanPeminjaman;
+use App\Support\Auth\FacilityApprover;
 
 trait HasPenyediaPeminjaman
 {
@@ -138,19 +139,14 @@ trait HasPenyediaPeminjaman
 
         $constraint = function ($q) use ($ownUnitId) {
             $q->where('status', StatusAset::Tersedia->value)->where('kondisi', 'BAIK')
-                ->where(function ($loc) {
-                    $loc->whereNull('unit_id')->orWhereHas('unit', fn ($u) => $u->where('status', 'AKTIF'));
-                })
-                ->where(function ($loc) {
-                    $loc->whereNull('gudang_id')->orWhereHas('gudang', fn ($g) => $g->where('status', 'AKTIF'));
-                })
+                ->tap(fn ($sub) => FacilityApprover::scopeAsetProviderHasApprover($sub, 'update_layanan_unit::approval::peminjaman'))
                 ->whereDoesntHave('peminjamanDetail.permintaanPeminjaman', function ($sub) {
                     $sub->whereIn('status', StatusPeminjaman::aktif());
                 })
                 ->whereDoesntHave('permintaanMaintenance', function ($sub) {
                     $sub->whereNotIn('status', ['SELESAI', 'DIBATALKAN']);
                 })
-                ->when($ownUnitId, fn ($sub) => $sub->where('unit_id', '!=', $ownUnitId));
+                ->when($ownUnitId, fn ($sub) => $sub->where(fn ($sq) => $sq->where('unit_id', '!=', $ownUnitId)->orWhereNull('unit_id')));
         };
 
         return Barang::where('status', 'AKTIF')
@@ -176,12 +172,7 @@ trait HasPenyediaPeminjaman
         $assets = Aset::where('barang_id', $this->selected_barang_id)
             ->where('status', StatusAset::Tersedia->value)
             ->where('kondisi', 'BAIK')
-            ->where(function ($loc) {
-                $loc->whereNull('unit_id')->orWhereHas('unit', fn ($u) => $u->where('status', 'AKTIF'));
-            })
-            ->where(function ($loc) {
-                $loc->whereNull('gudang_id')->orWhereHas('gudang', fn ($g) => $g->where('status', 'AKTIF'));
-            })
+            ->tap(fn ($sub) => FacilityApprover::scopeAsetProviderHasApprover($sub, 'update_layanan_unit::approval::peminjaman'))
             ->whereDoesntHave('peminjamanDetail.permintaanPeminjaman', function ($sub) {
                 $sub->whereIn('status', StatusPeminjaman::aktif());
             })
@@ -200,16 +191,24 @@ trait HasPenyediaPeminjaman
 
             $isOwnUnit = $userUnitId && (int) $userUnitId === (int) $unitId;
 
+            $approverNames = FacilityApprover::approverNamesForFacility(
+                'RUANGAN',
+                (int) $unitId,
+                null,
+                'update_layanan_unit::approval::peminjaman'
+            );
+
             $providers[] = [
-                'key'        => "RUANGAN_{$unitId}",
-                'tipe'       => 'RUANGAN',
-                'id'         => $unitId,
-                'nama'       => $unit->nama,
-                'kode'       => $unit->kode,
-                'jumlah'     => $group->count(),
-                'is_own'     => $isOwnUnit,
-                'aset_ids'   => $group->pluck('id')->toArray(),
-                'kode_asets' => $group->pluck('kode_aset')->implode(', '),
+                'key'         => "RUANGAN_{$unitId}",
+                'tipe'        => 'RUANGAN',
+                'id'          => $unitId,
+                'nama'        => $unit->nama,
+                'kode'        => $unit->kode,
+                'kepala_nama' => implode(', ', $approverNames) ?: ($unit->penanggung_jawab ?? '-'),
+                'jumlah'      => $group->count(),
+                'is_own'      => $isOwnUnit,
+                'aset_ids'    => $group->pluck('id')->toArray(),
+                'kode_asets'  => $group->pluck('kode_aset')->implode(', '),
             ];
         }
 
@@ -219,16 +218,24 @@ trait HasPenyediaPeminjaman
             $gudang = $group->first()->gudang;
             if (! $gudang || $gudang->status !== 'AKTIF') continue;
 
+            $approverNames = FacilityApprover::approverNamesForFacility(
+                'GUDANG',
+                null,
+                (int) $gudangId,
+                'update_layanan_unit::approval::peminjaman'
+            );
+
             $providers[] = [
-                'key'        => "GUDANG_{$gudangId}",
-                'tipe'       => 'GUDANG',
-                'id'         => $gudangId,
-                'nama'       => $gudang->nama,
-                'kode'       => $gudang->kode,
-                'jumlah'     => $group->count(),
-                'is_own'     => false,
-                'aset_ids'   => $group->pluck('id')->toArray(),
-                'kode_asets' => $group->pluck('kode_aset')->implode(', '),
+                'key'         => "GUDANG_{$gudangId}",
+                'tipe'        => 'GUDANG',
+                'id'          => $gudangId,
+                'nama'        => $gudang->nama,
+                'kode'        => $gudang->kode,
+                'kepala_nama' => implode(', ', $approverNames) ?: ($gudang->penanggung_jawab ?? '-'),
+                'jumlah'      => $group->count(),
+                'is_own'      => false,
+                'aset_ids'    => $group->pluck('id')->toArray(),
+                'kode_asets'  => $group->pluck('kode_aset')->implode(', '),
             ];
         }
 

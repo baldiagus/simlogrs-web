@@ -10,6 +10,7 @@ use App\Models\Aset\PermintaanPeminjaman;
 use App\Models\Aset\PermintaanPeminjamanDetail;
 use App\Models\Master\Unit;
 use App\Models\User;
+use App\Support\Auth\FacilityApprover;
 use App\Support\Generator\CodeGenerator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -158,6 +159,10 @@ class AsetPeminjamanApiController extends ApiController
 
         if ($isRuangan && (int) $unitPenyediaId === (int) $unitPeminjamId) {
             return $this->jsonError('Unit penyedia tidak boleh sama dengan unit peminjam. Aset sudah berada di unit Anda.', 422);
+        }
+
+        if (! FacilityApprover::facilityHasApprover($isRuangan ? 'RUANGAN' : 'GUDANG', $unitPenyediaId, $gudangPenyediaId, 'update_layanan_unit::approval::peminjaman')) {
+            return $this->jsonError('Unit/gudang penyedia ini belum memiliki Kepala Unit/Kepala Gudang aktif untuk melakukan otorisasi peminjaman.', 422);
         }
 
         try {

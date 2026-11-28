@@ -33,7 +33,7 @@ class PengalihanAccess
 
         return match ($aksi) {
             'otorisasi'    => $user->can("update_{$entitas}")
-                && $user->hasRole($pengalihan->tipe_asal === 'RUANGAN' ? 'kepala_unit' : 'kepala_gudang')
+                && FacilityApprover::hasLeaderRole($user, $pengalihan->tipe_asal)
                 && $dalamScope('asal'),
             'serah_terima' => $user->can("update_{$entitas}") && $dalamScope('tujuan'),
             'batal'        => $user->can("delete_{$entitas}") && (int) $pengalihan->diajukan_oleh === (int) $user->id,

@@ -7,6 +7,7 @@ use App\Enums\Aset\StatusPengalihan;
 use App\Models\Aset\Aset;
 use App\Models\Aset\PengalihanAset;
 use App\Models\Aset\PengalihanAsetDetail;
+use App\Support\Auth\FacilityApprover;
 use App\Support\Generator\CodeGenerator;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -69,6 +70,10 @@ class PengalihanAsetService
         }
         if ($tipeAsal === 'GUDANG' && $tipeTujuan === 'GUDANG' && (int) $gudangAsalId === (int) $gudangTujuanId) {
             throw new InvalidArgumentException('Gudang asal dan gudang tujuan pengalihan tidak boleh sama.');
+        }
+
+        if (! FacilityApprover::facilityHasApprover($tipeAsal, $unitAsalId ? (int) $unitAsalId : null, $gudangAsalId ? (int) $gudangAsalId : null, 'update_layanan_unit::pengalihan::aset')) {
+            throw new InvalidArgumentException('Fasilitas asal belum memiliki Kepala Unit/Kepala Gudang aktif untuk mengotorisasi pengalihan aset.');
         }
 
         return $data;
