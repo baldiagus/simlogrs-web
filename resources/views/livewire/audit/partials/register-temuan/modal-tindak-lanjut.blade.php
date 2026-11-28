@@ -24,7 +24,7 @@
                         placeholder="Jelaskan faktor penyebab mendasar (man, method, material, machine)..."
                         class="w-full text-xs rounded-lg border {{ $errors->has('analisis_penyebab') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none"
                     ></textarea>
-                    @error('analisis_penyebab') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('analisis_penyebab') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
@@ -38,7 +38,7 @@
                         placeholder="Uraikan tindakan perbaikan langsung dan pencegahan agar tidak berulang..."
                         class="w-full text-xs rounded-lg border {{ $errors->has('tindakan_perbaikan') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none"
                     ></textarea>
-                    @error('tindakan_perbaikan') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('tindakan_perbaikan') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
@@ -76,7 +76,7 @@
                                         <flux:icon name="paper-clip" class="size-3.5 shrink-0" />
                                         <span>{{ $bf['nama'] ?? 'Dokumen Bukti' }}</span>
                                         @if (!empty($bf['ukuran']))
-                                            <span class="text-[10px] text-zinc-400">({{ number_format($bf['ukuran'] / 1024, 1) }} KB)</span>
+                                            <span class="text-[11px] text-zinc-400">({{ number_format($bf['ukuran'] / 1024, 1) }} KB)</span>
                                         @endif
                                     </a>
                                     <button type="button" wire:click="deleteExistingBukti({{ $idx }})" class="text-rose-600 hover:text-rose-700 text-xs font-semibold">Hapus</button>

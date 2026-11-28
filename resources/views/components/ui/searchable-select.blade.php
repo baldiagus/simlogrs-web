@@ -1,7 +1,7 @@
 @props([
     'model' => '',
     'label' => '',
-    'placeholder' => 'Pilih salah satu...',
+    'placeholder' => 'Pilih salah satu',
     'options' => [],
     'required' => false,
     'nullable' => true,
@@ -36,6 +36,8 @@
     x-data="{
         open: false,
         search: '',
+        activeIndex: -1,
+        supportsPopover: typeof HTMLElement !== 'undefined' && Object.hasOwn(HTMLElement.prototype, 'popover'),
         value: @if($live) @entangle($model).live @else @entangle($model) @endif,
         options: {{ Js::from($normalizedOptions) }},
         get selectedOption() {
@@ -50,83 +52,141 @@
                 (o.sub && o.sub.toLowerCase().includes(q))
             );
         },
-        select(val) {
-            this.value = val;
+        syncFallbackPosition() {
+            if (typeof CSS !== 'undefined' && CSS.supports('position-area: block-end')) return;
+            const rect = this.$refs.trigger.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.bottom;
+            const estHeight = Math.min(280, Math.max(120, this.filteredOptions.length * 40 + 52));
+            const top = (spaceBelow < estHeight && rect.top > estHeight)
+                ? Math.max(8, rect.top - estHeight - 4)
+                : rect.bottom + 4;
+            this.$refs.panel.style.setProperty('--ss-top', `${top}px`);
+            this.$refs.panel.style.setProperty('--ss-left', `${Math.max(8, rect.left)}px`);
+            this.$refs.panel.style.setProperty('--ss-width', `${rect.width}px`);
+        },
+        openPanel() {
+            if ({{ $disabled ? 'true' : 'false' }}) return;
+            if (this.supportsPopover) {
+                this.syncFallbackPosition();
+                try { this.$refs.panel.showPopover({ source: this.$refs.trigger }); } catch (_) { this.$refs.panel.showPopover(); }
+            }
+            this.open = true;
+            this.activeIndex = -1;
+            this.$nextTick(() => this.$refs.searchInput?.focus());
+        },
+        closePanel() {
+            if (this.supportsPopover && this.$refs.panel?.matches(':popover-open')) {
+                this.$refs.panel.hidePopover();
+            }
             this.open = false;
             this.search = '';
+            this.activeIndex = -1;
+        },
+        togglePanel() {
+            this.open ? this.closePanel() : this.openPanel();
+        },
+        moveFocus(delta) {
+            const len = this.filteredOptions.length;
+            if (!len) return;
+            this.activeIndex = (this.activeIndex + delta + len) % len;
+            this.$nextTick(() => {
+                const btns = this.$refs.optionsList?.querySelectorAll('[data-ss-option]');
+                btns?.[this.activeIndex]?.scrollIntoView({ block: 'nearest' });
+            });
+        },
+        selectActive() {
+            if (this.activeIndex >= 0 && this.filteredOptions[this.activeIndex]) {
+                this.select(this.filteredOptions[this.activeIndex].value);
+            }
+        },
+        select(val) {
+            this.value = val;
+            this.closePanel();
+            this.$nextTick(() => this.$refs.trigger?.focus());
         },
         clear() {
             this.value = null;
-            this.open = false;
-            this.search = '';
+            this.closePanel();
+            this.$nextTick(() => this.$refs.trigger?.focus());
         }
     }"
     x-effect="options = {{ Js::from($normalizedOptions) }}"
+    x-id="['ss-trigger', 'ss-panel']"
     class="relative w-full"
-    @click.outside="open = false; search = ''"
-    @keydown.escape.window="open = false; search = ''"
+    @click.outside="if (!supportsPopover && open) closePanel()"
+    @keydown.escape.window="if (!supportsPopover && open) closePanel()"
 >
     @if ($label)
-        <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+        <label :for="$id('ss-trigger')" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
             {{ $label }}@if($required)<span class="text-red-500 ml-0.5">*</span>@endif
         </label>
     @endif
 
-    {{-- Trigger Button --}}
-    <button
-        type="button"
-        @click="if (!{{ $disabled ? 'true' : 'false' }}) { open = !open; if (open) $nextTick(() => $refs.searchInput.focus()); }"
-        @php
-            $isInvalid = $errors->has($model);
-        @endphp
-        {{ $attributes->class([
-            'w-full flex items-center justify-between text-left text-sm rounded-lg border px-3 py-2 transition-colors shadow-2xs',
-            'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100',
-            $isInvalid
-                ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/30'
-                : 'border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500',
-            'opacity-60 cursor-not-allowed' => $disabled,
-        ]) }}
-        <span class="truncate pr-2" :class="selectedOption ? 'font-medium' : 'text-zinc-400 dark:text-zinc-500 text-xs'">
-            <span x-show="selectedOption">
-                <span x-text="selectedOption ? selectedOption.label : ''"></span>
-                <span x-show="selectedOption && selectedOption.sub" class="text-zinc-400 text-xs font-normal" x-text="selectedOption && selectedOption.sub ? ' (' + selectedOption.sub + ')' : ''"></span>
-            </span>
-            <span x-show="!selectedOption">{{ $placeholder }}</span>
-        </span>
+    @php
+        $isInvalid = $errors->has($model);
+    @endphp
 
-        <span class="flex items-center gap-1.5 shrink-0 text-zinc-400">
-            @if ($nullable)
-                <template x-if="selectedOption && !{{ $disabled ? 'true' : 'false' }}">
-                    <span
-                        @click.stop="clear()"
-                        class="hover:text-red-500 cursor-pointer p-0.5 rounded transition-colors"
-                        title="Hapus Pilihan"
-                    >
-                        <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
-                            <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"/>
-                        </svg>
-                    </span>
-                </template>
+    <div class="relative w-full">
+        {{-- Trigger Button --}}
+        <button
+            x-ref="trigger"
+            :id="$id('ss-trigger')"
+            :popovertarget="$id('ss-panel')"
+            type="button"
+            :aria-expanded="open ? 'true' : 'false'"
+            @click.prevent="togglePanel()"
+            @keydown.arrow-down.prevent="if (!open) openPanel(); else moveFocus(1)"
+            {{ $disabled ? 'disabled' : '' }}
+            {{ $attributes->class([
+                'w-full flex items-center justify-between text-left text-sm rounded-lg border py-2 ps-3 transition-colors shadow-2xs',
+                $nullable ? 'pe-14' : 'pe-9',
+                'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100',
+                $isInvalid
+                    ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30 focus:border-red-500 focus:ring-red-500/30'
+                    : 'border-zinc-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500',
+                'opacity-60 cursor-not-allowed' => $disabled,
+            ]) }}
+        >
+            <span class="truncate" :class="selectedOption ? 'font-medium' : 'text-zinc-400 dark:text-zinc-500 text-xs'">
+                <span x-show="selectedOption">
+                    <span x-text="selectedOption ? selectedOption.label : ''"></span>
+                    <span x-show="selectedOption && selectedOption.sub" class="text-zinc-500 dark:text-zinc-400 text-xs font-normal" x-text="selectedOption && selectedOption.sub ? ' (' + selectedOption.sub + ')' : ''"></span>
+                </span>
+                <span x-show="!selectedOption">{{ $placeholder }}</span>
+            </span>
+        </button>
+
+        {{-- Sibling Clear Button & Chevron (not nested inside <button>) --}}
+        <div class="absolute inset-y-0 end-0 flex items-center gap-1 pe-2.5 pointer-events-none text-zinc-400">
+            @if ($nullable && ! $disabled)
+                <button
+                    x-show="selectedOption"
+                    x-cloak
+                    type="button"
+                    @click.stop="clear()"
+                    aria-label="Hapus pilihan"
+                    title="Hapus pilihan"
+                    class="pointer-events-auto hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 cursor-pointer p-0.5 rounded transition-colors"
+                >
+                    <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"/>
+                    </svg>
+                </button>
             @endif
 
-            <svg class="size-4 transition-transform duration-200" :class="open ? 'rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+            <svg class="size-4 transition-transform duration-150" :class="open ? 'rotate-180' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
                 <path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
             </svg>
-        </span>
-    </button>
+        </div>
+    </div>
 
-    {{-- Dropdown Floating Panel --}}
+    {{-- Top-Layer Popover Dropdown Panel --}}
     <div
-        x-show="open"
-        x-transition:enter="transition ease-out duration-100"
-        x-transition:enter-start="opacity-0 translate-y-1 scale-95"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-transition:leave="transition ease-in duration-75"
-        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-        x-transition:leave-end="opacity-0 translate-y-1 scale-95"
-        class="absolute left-0 top-full mt-1.5 w-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-xl z-50 overflow-hidden"
-        style="display: none;"
+        x-ref="panel"
+        :id="$id('ss-panel')"
+        popover="auto"
+        @toggle="open = ($event.newState === 'open'); if (!open) { search = ''; activeIndex = -1; }"
+        class="ss-popover bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-xl shadow-lg z-50 overflow-hidden p-0 text-zinc-900 dark:text-zinc-100"
     >
         {{-- Search Input Box --}}
         <div class="p-2 border-b border-zinc-100 dark:border-zinc-700/80 bg-zinc-50/70 dark:bg-zinc-900/40">
@@ -137,36 +197,52 @@
                 <input
                     x-ref="searchInput"
                     x-model="search"
-                    type="text"
-                    placeholder="Ketik untuk mencari..."
+                    @input="activeIndex = 0; syncFallbackPosition()"
+                    @keydown.arrow-down.prevent="moveFocus(1)"
+                    @keydown.arrow-up.prevent="moveFocus(-1)"
+                    @keydown.enter.prevent="selectActive()"
+                    type="search"
+                    enterkeyhint="search"
+                    aria-label="Cari pilihan"
+                    placeholder="Cari..."
                     class="w-full bg-transparent border-0 p-0 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-0 placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
                 />
             </div>
         </div>
 
         {{-- Options Scroll Area --}}
-        <div class="max-h-56 overflow-y-auto p-1 text-xs">
-            <template x-for="item in filteredOptions" :key="item.value">
-                <div
+        <div x-ref="optionsList" class="max-h-56 overflow-y-auto p-1 text-xs">
+            <template x-for="(item, idx) in filteredOptions" :key="item.value">
+                <button
+                    type="button"
+                    data-ss-option
                     @click="select(item.value)"
-                    class="flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-colors"
-                    :class="String(item.value) === String(value) ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-700/60'"
+                    @mouseenter="activeIndex = idx"
+                    class="w-full flex items-center justify-between text-left px-3 py-2 rounded-lg cursor-pointer transition-colors"
+                    :class="[
+                        String(item.value) === String(value)
+                            ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium'
+                            : 'text-zinc-700 dark:text-zinc-300',
+                        activeIndex === idx && String(item.value) !== String(value)
+                            ? 'bg-zinc-100 dark:bg-zinc-700/60'
+                            : 'hover:bg-zinc-100 dark:hover:bg-zinc-700/60'
+                    ]"
                 >
-                    <div class="flex flex-col truncate pr-2">
+                    <span class="flex flex-col truncate pe-2">
                         <span x-text="item.label" class="truncate font-medium"></span>
-                        <span x-show="item.sub" x-text="item.sub" class="text-[10px] text-zinc-400 font-mono"></span>
-                    </div>
+                        <span x-show="item.sub" x-text="item.sub" class="text-xs text-zinc-500 dark:text-zinc-400 font-mono"></span>
+                    </span>
 
                     <svg x-show="String(item.value) === String(value)" class="size-4 shrink-0 text-blue-600 dark:text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
                         <path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd"/>
                     </svg>
-                </div>
+                </button>
             </template>
 
             {{-- Empty Search Results State --}}
             <template x-if="filteredOptions.length === 0">
-                <div class="py-4 text-center text-xs text-zinc-400">
-                    Tidak ada opsi yang cocok dengan "<span x-text="search" class="font-semibold text-zinc-600 dark:text-zinc-300"></span>"
+                <div class="py-4 text-center text-xs text-zinc-500 dark:text-zinc-400">
+                    Tidak ada opsi yang cocok dengan "<span x-text="search" class="font-medium text-zinc-700 dark:text-zinc-300"></span>"
                 </div>
             </template>
         </div>

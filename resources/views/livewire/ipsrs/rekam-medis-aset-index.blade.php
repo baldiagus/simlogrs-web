@@ -217,7 +217,7 @@
                                         <div class="p-2 rounded bg-zinc-50 dark:bg-zinc-800/40 text-[11px] space-y-1">
                                             <div class="flex items-center justify-between">
                                                 <span class="font-semibold text-zinc-800 dark:text-zinc-200">Teknisi: {{ $lm->teknisi?->nama }}</span>
-                                                <span class="font-bold text-emerald-600 dark:text-emerald-400 uppercase text-[10px]">{{ $lm->hasil }}</span>
+                                                <span class="font-bold text-emerald-600 dark:text-emerald-400 uppercase text-[11px]">{{ $lm->hasil }}</span>
                                             </div>
                                             <div><span class="text-zinc-400">Tindakan:</span> {{ $lm->tindakan }}</div>
                                         </div>
@@ -230,7 +230,7 @@
                                 <div class="pt-1 text-[11px]">
                                     <span class="font-semibold text-zinc-600 dark:text-zinc-400">Suku Cadang:</span>
                                     @foreach ($pm->sukuCadang as $sc)
-                                        <span class="inline-block font-mono bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-[10px] mr-1 mt-1">
+                                        <span class="inline-block font-mono bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-[11px] mr-1 mt-1">
                                             {{ $sc->barang?->nama }} ({{ $sc->jumlah_digunakan }} {{ $sc->barang?->satuan?->simbol ?? 'unit' }}) - Rp {{ number_format($sc->subtotal, 0, ',', '.') }}
                                         </span>
                                     @endforeach
@@ -260,7 +260,7 @@
                                     <span class="text-zinc-400">&bull;</span>
                                     <span class="text-zinc-500">{{ $tf->tanggal_serah_terima?->format('d M Y H:i') }}</span>
                                 </div>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                     MUTASI PERMANEN
                                 </span>
                             </div>

@@ -72,7 +72,7 @@
                                             <div class="flex-1 text-xs">
                                                 <div class="font-semibold flex items-center justify-between gap-2">
                                                     <span>{{ $p['nama'] }}</span>
-                                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase {{ $p['tipe'] === 'RUANGAN' ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' }}">
+                                                    <span class="px-1.5 py-0.5 rounded text-[11px] font-bold uppercase {{ $p['tipe'] === 'RUANGAN' ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' }}">
                                                         {{ $p['tipe'] }}
                                                     </span>
                                                 </div>

@@ -20,7 +20,7 @@
                 <button type="button" wire:click="buka({{ $n->id }})" class="flex-1 text-left cursor-pointer">
                     <div class="text-sm {{ $n->dibaca ? 'text-zinc-700 dark:text-zinc-300' : 'font-bold text-zinc-900 dark:text-zinc-100' }}">{{ $n->judul }}</div>
                     <div class="text-xs text-zinc-500">{{ $n->pesan }}</div>
-                    <div class="text-[10px] text-zinc-400 mt-0.5">{{ $n->dibuat_pada?->locale('id')->diffForHumans() }}</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">{{ $n->dibuat_pada?->locale('id')->diffForHumans() }}</div>
                 </button>
                 @unless ($n->dibaca)
                     <flux:button size="xs" variant="ghost" wire:click="tandaiDibaca({{ $n->id }})">Tandai dibaca</flux:button>

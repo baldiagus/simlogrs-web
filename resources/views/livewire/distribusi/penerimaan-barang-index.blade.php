@@ -218,7 +218,7 @@
                                         <td class="p-2.5 text-center text-zinc-500">{{ $idx + 1 }}</td>
                                         <td class="p-2.5 font-sans font-medium text-zinc-900 dark:text-zinc-100">
                                             <div>{{ $detail->barang?->nama ?? '-' }}</div>
-                                            <div class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">{{ $detail->barang?->kode }}</div>
+                                            <div class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{{ $detail->barang?->kode }}</div>
                                         </td>
                                         <td class="p-2.5 font-sans text-zinc-600 dark:text-zinc-400">
                                             {{ $detail->barang?->satuan?->nama ?? '-' }}

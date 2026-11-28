@@ -5,6 +5,10 @@
     'variant' => 'primary',
 ])
 
+@php
+    $isDestructive = in_array($variant, ['danger', 'destructive'], true);
+@endphp
+
 <flux:modal name="confirm-modal" wire:model="showConfirmModal" class="md:w-[28rem]">
     <div class="space-y-4">
         <div>
@@ -15,7 +19,12 @@
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-            <flux:button type="button" variant="ghost" wire:click="$set('showConfirmModal', false)">
+            <flux:button
+                type="button"
+                variant="ghost"
+                wire:click="$set('showConfirmModal', false)"
+                :autofocus="$isDestructive"
+            >
                 Batal
             </flux:button>
             <flux:button
@@ -23,6 +32,7 @@
                 :variant="$variant"
                 wire:click="executeConfirmedAction"
                 wire:loading.attr="disabled"
+                :autofocus="! $isDestructive"
             >
                 <span wire:loading.remove wire:target="executeConfirmedAction">{{ $confirmText }}</span>
                 <span wire:loading wire:target="executeConfirmedAction">Memproses...</span>

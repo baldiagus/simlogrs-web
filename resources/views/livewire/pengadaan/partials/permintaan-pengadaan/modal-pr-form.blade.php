@@ -52,7 +52,7 @@
                                 live="true"
                             />
                             @if ($gudang_id)
-                                <p class="text-[10px] text-zinc-400 mt-1 italic">Nonaktif karena Gudang Pemohon telah dipilih.</p>
+                                <p class="text-[11px] text-zinc-400 mt-1 italic">Nonaktif karena Gudang Pemohon telah dipilih.</p>
                             @endif
                         </div>
 
@@ -66,7 +66,7 @@
                                 live="true"
                             />
                             @if ($unit_id)
-                                <p class="text-[10px] text-zinc-400 mt-1 italic">Nonaktif karena Unit Pemohon telah dipilih.</p>
+                                <p class="text-[11px] text-zinc-400 mt-1 italic">Nonaktif karena Unit Pemohon telah dipilih.</p>
                             @endif
                         </div>
                     </div>

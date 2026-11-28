@@ -41,17 +41,18 @@
 @endphp
 
 @if ($totalTabs > 1)
-    <div class="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl w-fit text-xs font-medium border border-zinc-200/60 dark:border-zinc-700/60 mb-2">
+    <nav aria-label="Navigasi penyaluran SPPB" class="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl max-w-full overflow-x-auto w-fit text-xs font-medium border border-zinc-200/60 dark:border-zinc-700/60 mb-2">
         @if ($canPicking)
             <a
                 href="/{{ $portalKey }}/picking-distribusi"
                 wire:navigate
-                class="px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'picking' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
+                @if ($active === 'picking') aria-current="page" @endif
+                class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'picking' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
             >
-                <flux:icon name="queue-list" class="size-3.5" />
+                <flux:icon name="queue-list" class="size-3.5 shrink-0" />
                 <span>Picking FEFO (SPPB)</span>
                 @if ($siapPickingCount > 0)
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-medium tabular-nums bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                         {{ $siapPickingCount }}
                     </span>
                 @endif
@@ -62,16 +63,17 @@
             <a
                 href="/{{ $portalKey }}/penerimaan-barang"
                 wire:navigate
-                class="px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'terima' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
+                @if ($active === 'terima') aria-current="page" @endif
+                class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'terima' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
             >
-                <flux:icon name="inbox" class="size-3.5" />
+                <flux:icon name="inbox" class="size-3.5 shrink-0" />
                 <span>Terima di Ruangan</span>
                 @if ($sedangDikirimCount > 0)
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-medium tabular-nums bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                         {{ $sedangDikirimCount }}
                     </span>
                 @endif
             </a>
         @endif
-    </div>
+    </nav>
 @endif

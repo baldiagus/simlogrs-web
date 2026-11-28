@@ -17,7 +17,7 @@
         {{-- Total Rekanan --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
             <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Total Rekanan Vendor</span>
+                <span class="text-xs font-medium">Total Rekanan Vendor</span>
                 <flux:icon name="building-office" class="size-4 text-blue-600" />
             </div>
             <div class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100">
@@ -29,7 +29,7 @@
         {{-- Rekanan Aktif --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
             <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Mitra Aktif Beroperasi</span>
+                <span class="text-xs font-medium">Mitra Aktif Beroperasi</span>
                 <flux:icon name="check-badge" class="size-4 text-emerald-600" />
             </div>
             <div class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
@@ -41,7 +41,7 @@
         {{-- Akumulasi Belanja --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
             <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Akumulasi Belanja PO</span>
+                <span class="text-xs font-medium">Akumulasi Belanja PO</span>
                 <flux:icon name="banknotes" class="size-4 text-indigo-600" />
             </div>
             <div class="text-xl font-bold font-mono text-zinc-900 dark:text-zinc-100">
@@ -108,12 +108,12 @@
                             <td class="py-2.5 px-3">
                                 <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $vendor->nama }}</div>
                                 @if ($vendor->npwp)
-                                    <div class="text-[10px] text-zinc-400 font-mono">NPWP: {{ $vendor->npwp }}</div>
+                                    <div class="text-[11px] text-zinc-400 font-mono">NPWP: {{ $vendor->npwp }}</div>
                                 @endif
                             </td>
                             <td class="py-2.5 px-3 text-zinc-600 dark:text-zinc-400">
                                 <div>{{ $vendor->nama_kontak ?: '-' }}</div>
-                                <div class="text-[10px] text-zinc-400 font-mono">{{ $vendor->no_telepon ?: $vendor->email ?: '' }}</div>
+                                <div class="text-[11px] text-zinc-400 font-mono">{{ $vendor->no_telepon ?: $vendor->email ?: '' }}</div>
                             </td>
                             <td class="py-2.5 px-3 text-zinc-700 dark:text-zinc-300">
                                 {{ $vendor->kota ?: '-' }}

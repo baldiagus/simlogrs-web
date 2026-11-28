@@ -152,9 +152,9 @@
                 href="/{{ $portalKey }}/dashboard"
                 wire:navigate
                 name="SIMLOG RS"
-                class="font-extrabold tracking-tight"
+                class="font-semibold tracking-tight"
             >
-                <div class="size-6 rounded bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+                <div class="size-6 rounded bg-blue-600 text-white flex items-center justify-center font-semibold text-xs">
                     RS
                 </div>
             </flux:sidebar.brand>
@@ -162,7 +162,7 @@
             <flux:sidebar.collapse class="in-data-flux-sidebar-on-desktop:not-in-data-flux-sidebar-collapsed-desktop:-mr-2" />
         </flux:sidebar.header>
 
-        <flux:sidebar.search placeholder="Cari modul..." />
+        <flux:sidebar.search placeholder="Cari modul" />
 
         <flux:sidebar.nav>
             <flux:sidebar.item icon="home" href="/{{ $portalKey }}/dashboard" wire:navigate :current="request()->is('*/dashboard')">
@@ -252,7 +252,7 @@
                             $isPengadaanCurrent = request()->is('*/permintaan-pengadaan*') || request()->is('*/pesanan-pembelian*') || request()->is('*/penerimaan-po*');
                         @endphp
                         <flux:sidebar.item icon="document-text" :href="$pengadaanHref" wire:navigate :current="$isPengadaanCurrent">
-                            Transaksi Pengadaan
+                            Alur Pengadaan
                         </flux:sidebar.item>
                     @endif
 
@@ -326,7 +326,7 @@
 
                     @if ($canPage('layanan_unit::pengembalian::aset'))
                         <flux:sidebar.item icon="arrow-down-tray" href="/{{ $portalKey }}/pengembalian-aset" wire:navigate :current="request()->is('*/pengembalian-aset*')">
-                            Pengembalian & Cek Fisik Aset
+                            Pengembalian Aset
                         </flux:sidebar.item>
                     @endif
                 </flux:sidebar.group>
@@ -435,9 +435,9 @@
 
         <flux:sidebar.spacer />
 
-        <div class="p-4 border-t border-zinc-200 dark:border-zinc-700 text-[11px] text-zinc-400 space-y-1">
-            <div class="font-semibold text-zinc-600 dark:text-zinc-400">SIMLOG RS Non-Medis v2</div>
-            <div class="font-mono text-[10px] text-zinc-400">Livewire 3 • Flux UI Free</div>
+        <div class="p-4 border-t border-zinc-200 dark:border-zinc-700 text-xs text-zinc-500 dark:text-zinc-400 space-y-1">
+            <div class="font-medium text-zinc-700 dark:text-zinc-300">SIMLOG RS Non-Medis v2</div>
+            <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Instalasi Logistik &amp; Sarana RS</div>
         </div>
     </flux:sidebar>
 
@@ -446,13 +446,26 @@
         <flux:sidebar.toggle icon="bars-2" inset="left" class="mr-3" />
 
         <div class="flex items-center gap-2">
-            <span class="text-xs text-zinc-400 font-medium hidden sm:inline">Ruang Kerja:</span>
-            <flux:badge size="sm" :color="($user?->hasRole('kepala_teknisi') && $portalKey === 'teknisi') ? 'violet' : $currentPortal['badge']" class="font-semibold uppercase tracking-wider text-[10px]">
+            <span class="text-xs text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">Ruang kerja:</span>
+            <flux:badge size="sm" color="zinc" class="font-medium text-xs">
                 {{ ($user?->hasRole('kepala_teknisi') && $portalKey === 'teknisi') ? 'Kepala Teknisi' : $currentPortal['label'] }}
             </flux:badge>
         </div>
 
         <flux:spacer />
+
+        {{-- Tombol Pengalih Tema Terang / Gelap --}}
+        <button
+            x-data
+            type="button"
+            x-on:click="$flux.dark = ! $flux.dark"
+            aria-label="Ubah tema tampilan"
+            title="Ubah tema tampilan"
+            class="mr-1 p-2 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+        >
+            <flux:icon name="moon" class="size-5 dark:hidden" />
+            <flux:icon name="sun" class="size-5 hidden dark:block" />
+        </button>
 
         {{-- Lonceng notifikasi pengguna (polling 30 detik) --}}
         @livewire('notifikasi.lonceng')
@@ -463,9 +476,9 @@
 
             <flux:menu>
                 <div class="px-3 py-2 text-xs border-b border-zinc-100 dark:border-zinc-800">
-                    <div class="font-bold text-zinc-900 dark:text-zinc-100">{{ $user?->nama }}</div>
-                    <div class="font-mono text-[11px] text-zinc-400">{{ $user?->email }}</div>
-                    <div class="text-[10px] text-zinc-500 mt-1 uppercase font-semibold">Peran: {{ $userRoleLabel }}</div>
+                    <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $user?->nama }}</div>
+                    <div class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{{ $user?->email }}</div>
+                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 font-medium">Peran: {{ $userRoleLabel }}</div>
                     <div class="text-[11px] text-zinc-600 dark:text-zinc-300 mt-1 flex items-center gap-1.5 truncate">
                         <flux:icon name="building-office" class="size-3.5 text-zinc-400 shrink-0" />
                         <span class="truncate font-medium">{{ $userUnitLabel }}</span>

@@ -25,11 +25,11 @@
                 >
                     <span>Siap Picking</span>
                     @if ($siapPickingCount > 0)
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700/60">
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300 dark:border-amber-700/60">
                             {{ $siapPickingCount }}
                         </span>
                     @else
-                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300">
+                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-medium bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300">
                             0
                         </span>
                     @endif

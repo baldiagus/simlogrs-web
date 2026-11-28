@@ -84,7 +84,7 @@
                             {{-- Kode Tiket --}}
                             <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                                 <div>{{ $tiket->kode }}</div>
-                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
+                                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
                                     {{ $tiket->dibuat_pada?->format('d/m/Y H:i') }}
                                 </div>
                             </flux:table.cell>
@@ -126,7 +126,7 @@
                                         <a href="{{ asset('storage/' . $tiket->foto_kerusakan) }}" target="_blank" class="block rounded border border-zinc-200 dark:border-zinc-700 overflow-hidden hover:opacity-80">
                                             <img src="{{ asset('storage/' . $tiket->foto_kerusakan) }}" alt="Foto" class="h-6 w-6 object-cover" />
                                         </a>
-                                        <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium">Ada Foto Bukti</span>
+                                        <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">Ada Foto Bukti</span>
                                     </div>
                                 @endif
                             </flux:table.cell>
@@ -168,7 +168,7 @@
                             {{-- Kode SPK --}}
                             <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                                 <div>{{ $spk->kode }}</div>
-                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
+                                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
                                     Oleh: {{ $spk->penugast?->nama ?? '-' }}
                                 </div>
                             </flux:table.cell>
@@ -186,7 +186,7 @@
                                         <a href="{{ asset('storage/' . $spk->permintaanMaintenance->foto_kerusakan) }}" target="_blank" class="block rounded border border-zinc-200 dark:border-zinc-700 overflow-hidden hover:opacity-80">
                                             <img src="{{ asset('storage/' . $spk->permintaanMaintenance->foto_kerusakan) }}" alt="Foto" class="h-6 w-6 object-cover" />
                                         </a>
-                                        <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium">Ada Foto Bukti</span>
+                                        <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-medium">Ada Foto Bukti</span>
                                     </div>
                                 @endif
                             </flux:table.cell>
@@ -196,7 +196,7 @@
                                 <div class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                                     {{ $spk->teknisi?->nama ?? '-' }}
                                 </div>
-                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400">
+                                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">
                                     IPSRS RS
                                 </div>
                             </flux:table.cell>

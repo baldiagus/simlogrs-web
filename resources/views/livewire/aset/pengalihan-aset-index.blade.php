@@ -20,25 +20,25 @@
     {{-- Metrik KPI Ringkasan --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <flux:card class="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Pengalihan Berjalan</div>
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Pengalihan Berjalan</div>
             <div class="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">{{ number_format($kpiBerjalan) }}</div>
             <div class="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">Menunggu respon & serah terima</div>
         </flux:card>
 
         <flux:card class="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Siap Serah Terima</div>
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Siap Serah Terima</div>
             <div class="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1 tabular-nums">{{ number_format($kpiMenungguTerima) }}</div>
             <div class="text-[11px] text-zinc-500 mt-0.5">Telah disetujui pimpinan</div>
         </flux:card>
 
         <flux:card class="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Mutasi Bulan Ini</div>
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Mutasi Bulan Ini</div>
             <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">{{ number_format($kpiSelesaiBulanIni) }}</div>
             <div class="text-[11px] text-zinc-500 mt-0.5">BAST resmi diterbitkan</div>
         </flux:card>
 
         <flux:card class="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-            <div class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Total Aset Dimutasi</div>
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Total Aset Dimutasi</div>
             <div class="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">{{ number_format($kpiTotalAset) }}</div>
             <div class="text-[11px] text-zinc-500 mt-0.5">Unit alat fisik terpindah</div>
         </flux:card>
@@ -57,7 +57,7 @@
                     <flux:icon name="arrows-right-left" class="size-4" />
                     <span>Pengalihan Aktif</span>
                     @if ($countAktif > 0)
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                        <span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                             {{ $countAktif }}
                         </span>
                     @endif
@@ -71,7 +71,7 @@
                     <flux:icon name="check-badge" class="size-4" />
                     <span>Menunggu Otorisasi</span>
                     @if ($countOtorisasi > 0)
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                        <span class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                             {{ $countOtorisasi }}
                         </span>
                     @endif

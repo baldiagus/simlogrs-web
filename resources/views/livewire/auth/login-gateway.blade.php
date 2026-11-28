@@ -6,9 +6,13 @@
 
     <form wire:submit="login" class="space-y-4">
         <flux:input
+            id="login-email"
             wire:model="email"
             label="Alamat Email Resmi"
             type="email"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
             placeholder="nama@simlogrs.local"
             required
             autofocus
@@ -16,9 +20,12 @@
         />
 
         <flux:input
+            id="login-password"
             wire:model="password"
             label="Kata Sandi"
             type="password"
+            autocomplete="current-password"
+            enterkeyhint="done"
             placeholder="••••••••"
             required
             viewable
@@ -55,8 +62,8 @@
     @endif
 
     <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 text-center">
-        <flux:text size="sm" class="text-zinc-400">
-            Keamanan Terpadu Rumah Sakit • Zero-Hardcode RBAC
+        <flux:text size="sm" class="text-zinc-500 dark:text-zinc-400">
+            Instalasi Logistik &amp; Sarana Non-Medis Rumah Sakit
         </flux:text>
     </div>
 </flux:card>

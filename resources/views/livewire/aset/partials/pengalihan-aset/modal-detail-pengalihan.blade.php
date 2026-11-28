@@ -4,7 +4,7 @@
             <div class="space-y-5 pb-2" id="printable-bast">
                 {{-- Kop Berita Acara --}}
                 <div class="border-b-2 border-zinc-800 pb-3 text-center">
-                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">Rumah Sakit Logistik Sentral</div>
+                    <div class="text-xs font-medium text-zinc-500">Rumah Sakit Logistik Sentral</div>
                     <div class="text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
                         BERITA ACARA SERAH TERIMA PENGALIHAN ASET (BAST)
                     </div>
@@ -66,7 +66,7 @@
                                         <div class="text-[11px] text-zinc-400">SN: {{ $item->aset?->nomor_seri ?? '-' }}</div>
                                     </td>
                                     <td class="p-2">
-                                        <span class="px-1.5 py-0.5 rounded text-[10px] bg-zinc-100 dark:bg-zinc-800 font-medium">
+                                        <span class="px-1.5 py-0.5 rounded text-[11px] bg-zinc-100 dark:bg-zinc-800 font-medium">
                                             {{ $item->kondisi_sebelum }}
                                         </span>
                                     </td>
@@ -87,7 +87,7 @@
                             [Tercatat di Sistem]
                         </div>
                         <div class="font-bold text-zinc-800 dark:text-zinc-200">{{ $selectedTransfer->pengaju?->nama ?? '-' }}</div>
-                        <div class="text-[10px] text-zinc-400">NIP: {{ $selectedTransfer->pengaju?->nip ?? '-' }}</div>
+                        <div class="text-[11px] text-zinc-400">NIP: {{ $selectedTransfer->pengaju?->nip ?? '-' }}</div>
                     </div>
 
                     <div>
@@ -96,7 +96,7 @@
                             @if ($selectedTransfer->penyetuju) [Disetujui Digital] @else - @endif
                         </div>
                         <div class="font-bold text-zinc-800 dark:text-zinc-200">{{ $selectedTransfer->penyetuju?->nama ?? '-' }}</div>
-                        <div class="text-[10px] text-zinc-400">NIP: {{ $selectedTransfer->penyetuju?->nip ?? '-' }}</div>
+                        <div class="text-[11px] text-zinc-400">NIP: {{ $selectedTransfer->penyetuju?->nip ?? '-' }}</div>
                     </div>
 
                     <div>
@@ -105,7 +105,7 @@
                             @if ($selectedTransfer->penerima) [Diterima Fisik] @else - @endif
                         </div>
                         <div class="font-bold text-zinc-800 dark:text-zinc-200">{{ $selectedTransfer->penerima?->nama ?? '-' }}</div>
-                        <div class="text-[10px] text-zinc-400">NIP: {{ $selectedTransfer->penerima?->nip ?? '-' }}</div>
+                        <div class="text-[11px] text-zinc-400">NIP: {{ $selectedTransfer->penerima?->nip ?? '-' }}</div>
                     </div>
                 </div>
 

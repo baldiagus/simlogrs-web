@@ -3,7 +3,7 @@
         <flux:modal name="modal-detail-pengalihan-barang" wire:model="showDetailModal" class="w-full max-w-3xl" style="max-height: 90vh; overflow-y: auto;">
             <div class="space-y-5 pb-2">
                 <div class="border-b-2 border-zinc-800 pb-3 text-center">
-                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">Rumah Sakit Logistik Sentral</div>
+                    <div class="text-xs font-medium text-zinc-500">Rumah Sakit Logistik Sentral</div>
                     <div class="text-lg font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
                         BERITA ACARA SERAH TERIMA PENGALIHAN BARANG (BAST)
                     </div>

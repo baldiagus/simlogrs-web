@@ -15,8 +15,8 @@
 
     {{-- Di Tengah: Baris per halaman --}}
     <div class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-        <span>Baris per halaman:</span>
-        <select wire:model.live="perPage" class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs">
+        <label for="table-per-page">Baris per halaman:</label>
+        <select id="table-per-page" wire:model.live="perPage" class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-lg px-2.5 py-1 text-xs font-medium tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs">
             <option value="10">10</option>
             <option value="15">15</option>
             <option value="25">25</option>
@@ -25,7 +25,7 @@
     </div>
 
     {{-- Ujung Kanan: Tombol Pagination Flux --}}
-    <div class="flex justify-end min-w-[120px]">
+    <div class="flex justify-end min-w-32">
         @if ($paginator->hasPages())
             <flux:pagination :paginator="$paginator" class="w-full! justify-end! border-t-0! pt-0! [&>div:first-child]:hidden!" />
         @endif

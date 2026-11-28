@@ -24,7 +24,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
             <div class="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Total Akun Pegawai</span>
+                <span class="text-xs font-medium">Total Akun Pegawai</span>
                 <flux:icon name="users" class="size-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
@@ -35,7 +35,7 @@
 
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
             <div class="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Akun Aktif Beroperasi</span>
+                <span class="text-xs font-medium">Akun Aktif Beroperasi</span>
                 <flux:icon name="check-circle" class="size-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
@@ -46,7 +46,7 @@
 
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
             <div class="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Akun Nonaktif / Dibatasi</span>
+                <span class="text-xs font-medium">Akun Nonaktif / Dibatasi</span>
                 <flux:icon name="no-symbol" class="size-5 text-zinc-500 dark:text-zinc-400" />
             </div>
             <div class="text-2xl font-bold font-mono text-zinc-700 dark:text-zinc-300 tabular-nums">
@@ -153,13 +153,13 @@
                                     </div>
                                     <div>
                                         <div class="font-semibold text-zinc-900 dark:text-zinc-100">{{ $userItem->nama }}</div>
-                                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">NIP: {{ $userItem->nip ?: '-' }}</div>
+                                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">NIP: {{ $userItem->nip ?: '-' }}</div>
                                     </div>
                                 </div>
                         </flux:table.cell>
                         <flux:table.cell class="font-mono" style="white-space: normal;">
                                 <div class="font-semibold text-zinc-800 dark:text-zinc-200">{{ $userItem->username }}</div>
-                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400">{{ $userItem->email }}</div>
+                                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">{{ $userItem->email }}</div>
                         </flux:table.cell>
                         <flux:table.cell class="text-center">
                                 <flux:badge size="sm" :color="$roleColor">
@@ -169,10 +169,10 @@
                         <flux:table.cell style="white-space: normal;">
                                 @if ($userItem->unit)
                                     <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $userItem->unit->nama }}</div>
-                                    <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">Ruangan Pelayanan</div>
+                                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Ruangan Pelayanan</div>
                                 @elseif ($userItem->gudang)
                                     <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $userItem->gudang->nama }}</div>
-                                    <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">Gudang Logistik</div>
+                                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Gudang Logistik</div>
                                 @else
                                     <div class="text-zinc-400">Pusat / Sentral</div>
                                 @endif
@@ -186,7 +186,7 @@
                                 @if ($userItem->terakhir_login)
                                     <div>{{ $userItem->terakhir_login->format('d/m/Y H:i') }} WIB</div>
                                     @if ($userItem->ip_terakhir)
-                                        <div class="text-[10px] text-zinc-500">{{ $userItem->ip_terakhir }}</div>
+                                        <div class="text-[11px] text-zinc-500">{{ $userItem->ip_terakhir }}</div>
                                     @endif
                                 @else
                                     <span class="text-zinc-400">Belum pernah login</span>

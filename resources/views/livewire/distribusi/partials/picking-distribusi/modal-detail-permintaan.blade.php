@@ -83,15 +83,15 @@
                                     </td>
                                     <td class="py-2.5 px-3 text-right font-mono">
                                         @if ($info['stok_gudang'] <= 0)
-                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
                                                 0 (Kosong)
                                             </span>
                                         @elseif ($info['stok_gudang'] < $info['sisa_picking'])
-                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                                                 {{ number_format($info['stok_gudang'], 0, ',', '.') }} (Kurang)
                                             </span>
                                         @else
-                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                                                 {{ number_format($info['stok_gudang'], 0, ',', '.') }} (Siap)
                                             </span>
                                         @endif

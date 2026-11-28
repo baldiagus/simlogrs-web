@@ -42,7 +42,7 @@
                             required
                             class="w-full text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                         />
-                        @error('tanggal_pengerjaan') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                        @error('tanggal_pengerjaan') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
@@ -81,7 +81,7 @@
                             placeholder="Contoh: Modul power supply korsleting, kapasitor filter meledak..."
                             class="w-full text-xs rounded-lg border {{ $errors->has('diagnosa') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                         ></textarea>
-                        @error('diagnosa') <p class="text-[10px] text-red-500 mt-0.5 flex items-center gap-1 font-medium">{{ $message }}</p> @enderror
+                        @error('diagnosa') <p class="text-[11px] text-red-500 mt-0.5 flex items-center gap-1 font-medium">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
@@ -95,7 +95,7 @@
                             placeholder="Contoh: Pembersihan debu sirkulasi, penggantian kapasitor baru, pengelasan kabel ground..."
                             class="w-full text-xs rounded-lg border {{ $errors->has('tindakan') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                         ></textarea>
-                        @error('tindakan') <p class="text-[10px] text-red-500 mt-0.5 flex items-center gap-1 font-medium">{{ $message }}</p> @enderror
+                        @error('tindakan') <p class="text-[11px] text-red-500 mt-0.5 flex items-center gap-1 font-medium">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
@@ -104,7 +104,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div class="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Penggantian Suku Cadang (Sparepart)</div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400">Otomatis memotong stok fisik gudang berbasis FEFO dan mencatat mutasi pengeluaran.</div>
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400">Otomatis memotong stok fisik gudang berbasis FEFO dan mencatat mutasi pengeluaran.</div>
                         </div>
                         <flux:button type="button" wire:click="addSparepartRow" size="xs" variant="ghost" icon="plus">
                             Tambah Suku Cadang

@@ -127,7 +127,7 @@
                         {{-- Kode --}}
                         <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                             <div>{{ $item->kode }}</div>
-                            <div class="text-[10px] text-zinc-500 font-sans mt-0.5">
+                            <div class="text-[11px] text-zinc-500 font-sans mt-0.5">
                                 Tgl: {{ $item->tanggal_audit?->format('d/m/Y') }}
                             </div>
                         </flux:table.cell>
@@ -137,7 +137,7 @@
                             <div class="font-medium text-xs text-zinc-900 dark:text-zinc-100">
                                 {{ $item->objek_audit }}
                             </div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                                 Auditor: {{ $item->auditor?->nama ?? '-' }}
                             </div>
                         </flux:table.cell>
@@ -148,7 +148,7 @@
                                 {{ $item->ringkasan }}
                             </div>
                             @if (!empty($item->bukti_perbaikan) && is_array($item->bukti_perbaikan) && count($item->bukti_perbaikan) > 0)
-                                <div class="text-[10px] text-blue-600 dark:text-blue-400 font-medium mt-0.5 flex items-center gap-1">
+                                <div class="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-0.5 flex items-center gap-1">
                                     <flux:icon name="paper-clip" class="size-3" />
                                     <span>{{ count($item->bukti_perbaikan) }} berkas bukti terunggah</span>
                                 </div>
@@ -169,7 +169,7 @@
                                     {{ $item->due_date_capa?->format('d/m/Y') ?? '-' }}
                                 </div>
                                 @if ($isOverdue)
-                                    <span class="inline-block text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                    <span class="inline-block text-[11px] font-bold text-rose-600 dark:text-rose-400">
                                         LEWAT TEMPO
                                     </span>
                                 @endif

@@ -59,7 +59,7 @@
                                     <td class="py-2 px-3 text-center text-zinc-500 dark:text-zinc-400">{{ $idx + 1 }}</td>
                                     <td class="py-2 px-3 font-medium text-zinc-900 dark:text-zinc-100">
                                         {{ $det->barang?->nama ?? '-' }}
-                                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">{{ $det->barang?->kode ?? '' }}</div>
+                                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">{{ $det->barang?->kode ?? '' }}</div>
                                     </td>
                                     <td class="py-2 px-3 font-mono font-semibold text-zinc-800 dark:text-zinc-200">
                                         {{ $det->stokBatch?->nomor_batch ?? '-' }}

@@ -19,14 +19,15 @@
 @endphp
 
 @if ($totalTabs > 1)
-    <div class="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl w-fit text-xs font-medium border border-zinc-200/60 dark:border-zinc-700/60 mb-2">
+    <nav aria-label="Navigasi transaksi pengadaan" class="flex items-center gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl max-w-full overflow-x-auto w-fit text-xs font-medium border border-zinc-200/60 dark:border-zinc-700/60 mb-2">
         @if ($canPr)
             <a
                 href="/{{ $portalKey }}/permintaan-pengadaan"
                 wire:navigate
-                class="px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'pr' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
+                @if ($active === 'pr') aria-current="page" @endif
+                class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'pr' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
             >
-                <flux:icon name="document-text" class="size-3.5" />
+                <flux:icon name="document-text" class="size-3.5 shrink-0" />
                 <span>Permintaan (PR)</span>
             </a>
         @endif
@@ -35,12 +36,13 @@
             <a
                 href="/{{ $portalKey }}/pesanan-pembelian"
                 wire:navigate
-                class="px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'po' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
+                @if ($active === 'po') aria-current="page" @endif
+                class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'po' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
             >
-                <flux:icon name="clipboard-document-list" class="size-3.5" />
+                <flux:icon name="clipboard-document-list" class="size-3.5 shrink-0" />
                 <span>Pesanan (PO)</span>
                 @if ($pendingPrCount > 0)
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-medium tabular-nums bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                         {{ $pendingPrCount }}
                     </span>
                 @endif
@@ -51,16 +53,17 @@
             <a
                 href="/{{ $portalKey }}/penerimaan-po"
                 wire:navigate
-                class="px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'rcv' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
+                @if ($active === 'rcv') aria-current="page" @endif
+                class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 {{ $active === 'rcv' ? 'bg-white dark:bg-zinc-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100' }}"
             >
-                <flux:icon name="inbox-arrow-down" class="size-3.5" />
+                <flux:icon name="inbox-arrow-down" class="size-3.5 shrink-0" />
                 <span>Penerimaan (Inbound)</span>
                 @if ($pendingInboundCount > 0)
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-medium tabular-nums bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                         {{ $pendingInboundCount }}
                     </span>
                 @endif
             </a>
         @endif
-    </div>
+    </nav>
 @endif

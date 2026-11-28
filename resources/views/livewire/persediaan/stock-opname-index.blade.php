@@ -78,7 +78,7 @@
                             <div class="font-medium text-xs text-zinc-900 dark:text-zinc-100">
                                 {{ $opn->gudang?->nama ?? '-' }}
                             </div>
-                            <div class="text-[10px] text-zinc-500 font-mono">
+                            <div class="text-[11px] text-zinc-500 font-mono">
                                 {{ $opn->gudang?->kode }}
                             </div>
                         </flux:table.cell>
@@ -101,7 +101,7 @@
                                 {{ $opn->pembuat?->nama ?? '-' }}
                             </div>
                             @if ($opn->penyesuaian)
-                                <div class="text-[10px] text-amber-600 dark:text-amber-400 font-mono mt-0.5">
+                                <div class="text-[11px] text-amber-600 dark:text-amber-400 font-mono mt-0.5">
                                     Ref ADJ: {{ $opn->penyesuaian->kode }}
                                 </div>
                             @endif

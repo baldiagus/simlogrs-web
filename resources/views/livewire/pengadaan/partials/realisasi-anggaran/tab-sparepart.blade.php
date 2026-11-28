@@ -22,7 +22,7 @@
                             <div class="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">
                                 Rp {{ number_format($realisasiSp, 0, ',', '.') }}
                             </div>
-                            <span class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">Status: Akumulasi Real-Time</span>
+                            <span class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Status: Akumulasi Real-Time</span>
                         </div>
                     </div>
                 </flux:card>
@@ -37,7 +37,7 @@
                 >
                     <flux:icon name="chart-bar" class="size-4" />
                     <span>Top Aset Penyerap Biaya</span>
-                    <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-mono {{ $sparepartSubTab === 'top_aset' ? 'bg-zinc-800 text-zinc-200 dark:bg-zinc-200 dark:text-zinc-800' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }}">{{ $topAset->count() }}</span>
+                    <span class="ml-1 px-1.5 py-0.5 rounded text-[11px] font-mono {{ $sparepartSubTab === 'top_aset' ? 'bg-zinc-800 text-zinc-200 dark:bg-zinc-200 dark:text-zinc-800' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }}">{{ $topAset->count() }}</span>
                 </button>
 
                 <button
@@ -47,7 +47,7 @@
                 >
                     <flux:icon name="clock" class="size-4" />
                     <span>Log Konsumsi Suku Cadang Terakhir</span>
-                    <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-mono {{ $sparepartSubTab === 'log_konsumsi' ? 'bg-zinc-800 text-zinc-200 dark:bg-zinc-200 dark:text-zinc-800' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }}">{{ $riwayatSparepartTerbaru->count() }}</span>
+                    <span class="ml-1 px-1.5 py-0.5 rounded text-[11px] font-mono {{ $sparepartSubTab === 'log_konsumsi' ? 'bg-zinc-800 text-zinc-200 dark:bg-zinc-200 dark:text-zinc-800' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400' }}">{{ $riwayatSparepartTerbaru->count() }}</span>
                 </button>
             </div>
 

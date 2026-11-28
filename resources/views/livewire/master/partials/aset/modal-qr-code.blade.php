@@ -11,16 +11,16 @@
                     <div class="flex justify-center mb-3">
                         {!! $qrCodeSvg !!}
                     </div>
-                    <div class="font-mono font-extrabold text-sm text-zinc-900 dark:text-zinc-100 tracking-wider">
+                    <div class="font-mono font-semibold text-sm text-zinc-900 dark:text-zinc-100 tracking-wider">
                         {{ $selectedAset->kode_aset }}
                     </div>
                     <div class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mt-1 max-w-[200px] truncate">
                         {{ $selectedAset->barang?->nama }}
                     </div>
                     @if ($selectedAset->nomor_seri)
-                        <div class="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">SN: {{ $selectedAset->nomor_seri }}</div>
+                        <div class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">SN: {{ $selectedAset->nomor_seri }}</div>
                     @endif
-                    <div class="text-[10px] uppercase font-bold text-zinc-500 mt-2 border-t border-zinc-200 dark:border-zinc-800 pt-1.5">
+                    <div class="text-[11px] uppercase font-bold text-zinc-500 mt-2 border-t border-zinc-200 dark:border-zinc-800 pt-1.5">
                         SIMLOG RS • INVENTARIS
                     </div>
                 </div>

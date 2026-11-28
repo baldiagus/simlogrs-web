@@ -113,7 +113,7 @@
                         {{-- Kode Sesi --}}
                         <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                             <div>{{ $opn->kode }}</div>
-                            <div class="text-[10px] text-zinc-500 font-sans mt-0.5">
+                            <div class="text-[11px] text-zinc-500 font-sans mt-0.5">
                                 Oleh: {{ $opn->pembuat?->nama ?? 'Petugas' }}
                             </div>
                         </flux:table.cell>
@@ -135,7 +135,7 @@
                         {{-- Total Batch --}}
                         <flux:table.cell class="text-center font-mono text-xs">
                             <span class="font-semibold text-zinc-800 dark:text-zinc-200">{{ $opn->total_batch_count }}</span>
-                            <span class="text-zinc-400 text-[10px]">batch</span>
+                            <span class="text-zinc-400 text-[11px]">batch</span>
                         </flux:table.cell>
 
                         {{-- Temuan Selisih --}}
@@ -145,7 +145,7 @@
                                     <flux:badge size="xs" color="rose">
                                         {{ $opn->selisih_count }} Batch Berselisih
                                     </flux:badge>
-                                    <div class="text-[10px] font-mono text-zinc-500">
+                                    <div class="text-[11px] font-mono text-zinc-500">
                                         @if ($opn->minus_count > 0)
                                             <span class="text-rose-600 dark:text-rose-400 font-bold">-{{ $opn->minus_count }}</span>
                                         @endif

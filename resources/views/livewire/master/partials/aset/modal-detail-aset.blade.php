@@ -42,7 +42,7 @@
                         <flux:icon name="wrench-screwdriver" class="size-3.5" />
                         <span>Rekam Medis &amp; Servis</span>
                         @if ($selectedAset->permintaanMaintenance->isNotEmpty())
-                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
                                 {{ $selectedAset->permintaanMaintenance->count() }}
                             </span>
                         @endif
@@ -57,7 +57,7 @@
                         <flux:icon name="arrow-path" class="size-3.5" />
                         <span>Riwayat Peminjaman</span>
                         @if ($selectedAset->peminjamanDetail->isNotEmpty())
-                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                                 {{ $selectedAset->peminjamanDetail->count() }}
                             </span>
                         @endif
@@ -75,7 +75,7 @@
                             $selesaiTfCount = $selectedAset->pengalihanDetail->filter(fn($pd) => $pd->pengalihanAset && $pd->pengalihanAset->status === 'SELESAI')->count();
                         @endphp
                         @if ($selesaiTfCount > 0)
-                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
+                            <span class="ml-1 px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">
                                 {{ $selesaiTfCount }}
                             </span>
                         @endif
@@ -220,7 +220,7 @@
                                                             <span class="text-zinc-400 font-normal">({{ $lm->tanggal_pengerjaan->format('d/m/Y') }} {{ $lm->jam_mulai ? $lm->jam_mulai . '-' . $lm->jam_selesai : '' }})</span>
                                                         @endif
                                                     </span>
-                                                    <span class="font-bold uppercase text-[10px] {{ $lm->hasil === 'BERHASIL' ? 'text-emerald-600 dark:text-emerald-400' : ($lm->hasil === 'PENDING' ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400') }}">
+                                                    <span class="font-bold uppercase text-[11px] {{ $lm->hasil === 'BERHASIL' ? 'text-emerald-600 dark:text-emerald-400' : ($lm->hasil === 'PENDING' ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400') }}">
                                                         {{ $lm->hasil }}
                                                     </span>
                                                 </div>
@@ -242,7 +242,7 @@
                                         <span class="font-semibold text-zinc-600 dark:text-zinc-400">Suku Cadang Terganti:</span>
                                         <div class="flex flex-wrap gap-1.5 mt-1">
                                             @foreach ($pm->sukuCadang as $sc)
-                                                <span class="inline-flex items-center gap-1 font-mono bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-[10px]">
+                                                <span class="inline-flex items-center gap-1 font-mono bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded text-[11px]">
                                                     <span class="font-semibold">{{ $sc->barang?->nama ?? 'Sparepart' }}</span>
                                                     <span>({{ $sc->jumlah_digunakan }} {{ $sc->barang?->satuan?->simbol ?? 'unit' }})</span>
                                                     <span class="text-emerald-600 dark:text-emerald-400 font-bold">&bull; Rp {{ number_format($sc->subtotal, 0, ',', '.') }}</span>

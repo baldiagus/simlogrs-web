@@ -91,7 +91,7 @@
                         {{-- Kode PO --}}
                         <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                             <div>{{ $po->kode }}</div>
-                            <div class="text-[10px] text-zinc-500 font-sans mt-0.5">
+                            <div class="text-[11px] text-zinc-500 font-sans mt-0.5">
                                 {{ $po->tanggal_po?->format('d/m/Y') }}
                             </div>
                         </flux:table.cell>
@@ -102,7 +102,7 @@
                                 <div class="font-mono text-xs font-medium text-zinc-900 dark:text-zinc-100">
                                     {{ $po->permintaanPengadaan->kode }}
                                 </div>
-                                <div class="text-[10px] text-zinc-500 dark:text-zinc-400">
+                                <div class="text-[11px] text-zinc-500 dark:text-zinc-400">
                                     Unit: {{ $po->permintaanPengadaan->unit?->nama ?? '-' }}
                                 </div>
                             @else
@@ -193,7 +193,7 @@
                         required
                         class="w-full text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                     />
-                    @error('objek_audit') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('objek_audit') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -229,7 +229,7 @@
                         rows="3"
                         class="w-full text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
                     ></textarea>
-                    @error('ringkasan') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('ringkasan') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="flex justify-end pt-3 border-t border-zinc-100 dark:border-zinc-800">

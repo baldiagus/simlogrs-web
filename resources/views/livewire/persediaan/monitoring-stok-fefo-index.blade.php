@@ -91,7 +91,7 @@
             >
                 Di Bawah Minimum / Buffer
                 @if (($countDiBawahMinimum ?? 0) > 0)
-                    <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold font-mono">{{ $countDiBawahMinimum }}</span>
+                    <span class="ml-1 px-1.5 py-0.5 text-[11px] rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold font-mono">{{ $countDiBawahMinimum }}</span>
                 @endif
             </button>
             <button
@@ -186,20 +186,20 @@
                                     Rak: {{ $item->lokasiGudang->nama }} ({{ $item->lokasiGudang->kode }})
                                 </div>
                             @else
-                                <div class="text-[10px] text-zinc-400 italic mt-0.5">Tanpa penempatan rak khusus</div>
+                                <div class="text-[11px] text-zinc-400 italic mt-0.5">Tanpa penempatan rak khusus</div>
                             @endif
                         </flux:table.cell>
 
                         {{-- Kuantitas Fisik --}}
                         <flux:table.cell class="text-right font-mono font-bold text-xs text-zinc-900 dark:text-zinc-100">
                             {{ number_format($item->jumlah, 0, ',', '.') }}
-                            <span class="text-[10px] font-normal font-sans text-zinc-500">{{ $item->barang?->satuan?->simbol ?? 'Unit' }}</span>
+                            <span class="text-[11px] font-normal font-sans text-zinc-500">{{ $item->barang?->satuan?->simbol ?? 'Unit' }}</span>
                         </flux:table.cell>
 
                         {{-- Harga Satuan & Subtotal --}}
                         <flux:table.cell class="text-right font-mono text-xs tabular-nums">
                             <div><x-ui.rupiah :value="$item->harga_satuan" /></div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">
                                 Total: Rp {{ number_format($item->jumlah * (float) $item->harga_satuan, 0, ',', '.') }}
                             </div>
                         </flux:table.cell>

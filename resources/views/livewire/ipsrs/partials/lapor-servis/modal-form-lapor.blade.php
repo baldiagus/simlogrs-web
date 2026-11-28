@@ -80,7 +80,7 @@
                             >
                                 <flux:icon name="x-mark" class="size-4" />
                             </button>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400 text-center mt-1">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 text-center mt-1">
                                 Foto siap diunggah & dikompresi otomatis
                             </div>
                         </div>
@@ -92,7 +92,7 @@
                                     <p class="text-xs text-zinc-600 dark:text-zinc-400">
                                         <span class="font-semibold text-indigo-600 dark:text-indigo-400">Pilih foto</span> atau ambil dari kamera
                                     </p>
-                                    <p class="text-[10px] text-zinc-400">Format JPG, PNG, WEBP (Maksimal 10MB)</p>
+                                    <p class="text-[11px] text-zinc-400">Format JPG, PNG, WEBP (Maksimal 10MB)</p>
                                 </div>
                                 <input type="file" wire:model="foto" accept="image/jpeg,image/png,image/webp" class="hidden" />
                             </label>

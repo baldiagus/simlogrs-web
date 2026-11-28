@@ -119,7 +119,7 @@
                         {{-- Waktu --}}
                         <flux:table.cell class="text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
                             <div>{{ $item->dibuat_pada?->format('d/m/Y') }}</div>
-                            <div class="text-[10px] text-zinc-500 font-mono">{{ $item->dibuat_pada?->format('H:i:s') }}</div>
+                            <div class="text-[11px] text-zinc-500 font-mono">{{ $item->dibuat_pada?->format('H:i:s') }}</div>
                         </flux:table.cell>
 
                         {{-- Pengguna --}}
@@ -127,7 +127,7 @@
                             <div class="font-medium text-xs text-zinc-900 dark:text-zinc-100">
                                 {{ $item->pengguna?->nama ?? 'Sistem / CLI' }}
                             </div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400">
                                 {{ $item->peran?->name ?? 'System Process' }}
                             </div>
                         </flux:table.cell>
@@ -154,7 +154,7 @@
                             <div class="font-mono text-xs text-zinc-700 dark:text-zinc-300">
                                 {{ $item->ip_address ?: '-' }}
                             </div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400 max-w-xs truncate" title="{{ $item->device }}">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 max-w-xs truncate" title="{{ $item->device }}">
                                 {{ $item->device ?: '-' }}
                             </div>
                         </flux:table.cell>
@@ -223,7 +223,7 @@
                             <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Aktor & Peran</div>
                             <div class="font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5 flex items-center gap-1.5 flex-wrap">
                                 <span>{{ $selectedLog->pengguna?->nama ?? 'Sistem' }}</span>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium">
+                                <span class="text-[11px] px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium">
                                     {{ $selectedLog->peran?->name ?? 'System' }}
                                 </span>
                             </div>
@@ -285,7 +285,7 @@
                                                 <div class="flex items-center gap-1.5">
                                                     <span class="font-medium">{{ $key }}</span>
                                                     @if ($isChanged)
-                                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
                                                             Berubah
                                                         </span>
                                                     @endif

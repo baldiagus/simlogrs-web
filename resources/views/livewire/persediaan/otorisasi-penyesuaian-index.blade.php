@@ -65,7 +65,7 @@
                         {{-- Kode Penyesuaian --}}
                         <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                             <div>{{ $adj->kode }}</div>
-                            <div class="text-[10px] text-zinc-500 font-sans mt-0.5">
+                            <div class="text-[11px] text-zinc-500 font-sans mt-0.5">
                                 Oleh: {{ $adj->pengaju?->nama ?? '-' }}
                             </div>
                         </flux:table.cell>
@@ -83,7 +83,7 @@
                                 <div class="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
                                     {{ $adj->stokOpname->kode }}
                                 </div>
-                                <div class="text-[10px] text-zinc-500">
+                                <div class="text-[11px] text-zinc-500">
                                     Tgl: {{ $adj->stokOpname->tanggal_opname?->format('d/m/Y') }}
                                 </div>
                             @else
@@ -206,7 +206,7 @@
                                     <td class="p-2.5 text-center text-zinc-400 font-mono">{{ $loop->iteration }}</td>
                                     <td class="p-2.5">
                                         <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $det->barang?->nama }}</div>
-                                        <div class="text-[10px] text-zinc-500 font-mono">{{ $det->barang?->kode }}</div>
+                                        <div class="text-[11px] text-zinc-500 font-mono">{{ $det->barang?->kode }}</div>
                                     </td>
                                     <td class="p-2.5 font-mono text-zinc-800 dark:text-zinc-200">
                                         {{ $det->stokBatch?->nomor_batch ?? '-' }}
@@ -215,7 +215,7 @@
                                         {{ $det->stokBatch?->lokasiGudang?->nama ?? 'Tanpa Rak' }}
                                     </td>
                                     <td class="p-2.5 text-center">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $det->jenis_penyesuaian === 'TAMBAH' ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' }}">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold uppercase {{ $det->jenis_penyesuaian === 'TAMBAH' ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300' }}">
                                             {{ $det->jenis_penyesuaian }}
                                         </span>
                                     </td>

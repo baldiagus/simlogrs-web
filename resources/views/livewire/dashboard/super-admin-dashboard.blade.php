@@ -2,8 +2,8 @@
     {{-- Header --}}
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
         <div>
-            <flux:heading size="xl" level="1">Pusat Kendali Super Administrator</flux:heading>
-            <flux:subheading>Tata kelola wewenang, parameter sistem, dan pengawasan operasional SIMLOG RS.</flux:subheading>
+            <flux:heading size="xl" level="1" class="font-semibold tracking-tight">Pusat Kendali Super Administrator</flux:heading>
+            <flux:subheading class="text-sm text-zinc-500 dark:text-zinc-400">Tata kelola wewenang, parameter sistem, dan pengawasan operasional SIMLOG RS</flux:subheading>
         </div>
 
         {{-- Emulasi Konteks Toolbar --}}
@@ -32,58 +32,46 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {{-- Card 1: Akun Pegawai --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Akun Pegawai</span>
-                <flux:icon name="users" class="size-4 text-blue-600" />
-            </div>
-            <div class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Akun pegawai</div>
+            <div class="text-2xl font-medium font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {{ $totalPengguna }}
             </div>
-            <div class="text-[11px] text-zinc-500">
-                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">{{ $penggunaAktif }} Aktif</span>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+                <span class="text-emerald-600 dark:text-emerald-400 font-medium">{{ $penggunaAktif }} aktif</span>
                 @if ($penggunaNonaktif > 0)
-                    &bull; <span class="text-rose-500 font-semibold">{{ $penggunaNonaktif }} Nonaktif</span>
+                    &bull; <span class="text-rose-600 dark:text-rose-400 font-medium">{{ $penggunaNonaktif }} nonaktif</span>
                 @else
-                    &bull; 0 Nonaktif
+                    &bull; 0 nonaktif
                 @endif
             </div>
         </flux:card>
 
         {{-- Card 2: Wewenang RBAC --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Wewenang RBAC</span>
-                <flux:icon name="shield-check" class="size-4 text-indigo-500" />
-            </div>
-            <div class="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Wewenang RBAC</div>
+            <div class="text-2xl font-medium font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {{ $totalPermission }}
             </div>
-            <div class="text-[11px] text-zinc-500">{{ $totalRole }} Peran resmi terdaftar</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">{{ $totalRole }} peran resmi terdaftar</div>
         </flux:card>
 
         {{-- Card 3: Log Audit Hari Ini --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Log Audit Hari Ini</span>
-                <flux:icon name="finger-print" class="size-4 text-amber-500" />
-            </div>
-            <div class="text-2xl font-bold font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Log audit hari ini</div>
+            <div class="text-2xl font-medium font-mono text-zinc-900 dark:text-zinc-100 tabular-nums">
                 {{ $totalLogHariIni }}
             </div>
-            <div class="text-[11px] text-zinc-500">Transaksi mutasi tercatat</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400">Transaksi mutasi tercatat</div>
         </flux:card>
 
         {{-- Card 4: Kesehatan Sistem --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 shadow-xs">
-            <div class="flex items-center justify-between text-zinc-500 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Kesehatan Sistem</span>
-                <flux:icon name="cpu-chip" class="size-4 text-emerald-500" />
-            </div>
-            <div class="text-2xl font-bold flex items-center gap-2 {{ $dbStatus && $redisStatus ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600' }}">
+            <div class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Kesehatan sistem</div>
+            <div class="text-2xl font-medium flex items-center gap-2 {{ $dbStatus && $redisStatus ? 'text-zinc-900 dark:text-zinc-100' : 'text-rose-600 dark:text-rose-400' }}">
                 <span class="size-2.5 rounded-full {{ $dbStatus && $redisStatus ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
                 <span>{{ $dbStatus && $redisStatus ? 'Normal' : 'Gangguan' }}</span>
             </div>
-            <div class="text-[11px] text-zinc-500">PostgreSQL & Redis terhubung</div>
+            <div class="text-xs text-zinc-500 dark:text-zinc-400">PostgreSQL &amp; Redis terhubung</div>
         </flux:card>
     </div>
 
@@ -91,11 +79,11 @@
     <flux:card class="space-y-4 p-6 border border-zinc-200 dark:border-zinc-800 shadow-xs">
         <div class="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
             <div class="flex items-center gap-2">
-                <flux:icon name="clock" class="size-5 text-blue-600" />
-                <flux:heading size="md">5 Aktivitas Mutasi Terakhir (Audit Trail)</flux:heading>
+                <flux:icon name="clock" class="size-4 text-zinc-400" />
+                <flux:heading size="md" class="font-medium">5 Aktivitas Mutasi Terakhir</flux:heading>
             </div>
-            <a href="/super-admin/audit-trail" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                <span>Lihat Semua Audit Trail</span>
+            <a href="/super-admin/audit-trail" wire:navigate class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+                <span>Lihat semua audit trail</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -111,10 +99,10 @@
             <flux:table.rows>
                 @forelse ($logTerbaru as $log)
                     <flux:table.row :key="$log->id">
-                        <flux:table.cell class="font-mono text-xs text-zinc-500">
+                        <flux:table.cell class="font-mono text-xs text-zinc-500 tabular-nums">
                             {{ $log->dibuat_pada?->format('H:i:s d/m/Y') }}
                         </flux:table.cell>
-                        <flux:table.cell class="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+                        <flux:table.cell class="font-medium text-xs text-zinc-900 dark:text-zinc-100">
                             {{ $log->pengguna?->nama ?? 'Sistem' }}
                         </flux:table.cell>
                         <flux:table.cell>
@@ -122,20 +110,20 @@
                                 {{ $log->peran?->name ? ucwords(str_replace('_', ' ', $log->peran->name)) : '-' }}
                             </flux:badge>
                         </flux:table.cell>
-                        <flux:table.cell class="font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold">
+                        <flux:table.cell class="font-mono text-xs text-blue-600 dark:text-blue-400 font-medium">
                             {{ $log->aksi }}
                         </flux:table.cell>
                         <flux:table.cell class="text-xs text-zinc-600 dark:text-zinc-300">
-                            <span class="font-semibold text-zinc-800 dark:text-zinc-200">{{ $log->referensi_jenis ?? 'Entitas' }}</span>
+                            <span class="font-medium text-zinc-800 dark:text-zinc-200">{{ $log->referensi_jenis ?? 'Entitas' }}</span>
                             @if ($log->referensi_id)
-                                <span class="font-mono text-zinc-400">#{{ $log->referensi_id }}</span>
+                                <span class="font-mono text-zinc-400 tabular-nums">#{{ $log->referensi_id }}</span>
                             @endif
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
                     <flux:table.row>
                         <flux:table.cell colspan="5" class="py-8 text-center text-xs text-zinc-500">
-                            Belum ada jejak audit trail yang tercatat.
+                            Belum ada jejak audit trail yang tercatat
                         </flux:table.cell>
                     </flux:table.row>
                 @endforelse
@@ -148,7 +136,7 @@
         <div class="space-y-4">
             <div>
                 <flux:heading size="lg">Pilih Gudang Emulasi</flux:heading>
-                <flux:subheading>Simulasikan sudut pandang gudang logistik.</flux:subheading>
+                <flux:subheading>Simulasikan sudut pandang gudang logistik</flux:subheading>
             </div>
             <div class="space-y-1 max-h-60 overflow-y-auto">
                 @forelse ($daftarGudang as $gudang)
@@ -162,7 +150,7 @@
                         <flux:icon icon="chevron-right" class="w-4 h-4 text-zinc-400" />
                     </button>
                 @empty
-                    <div class="text-xs text-zinc-500 py-2">Tidak ada gudang aktif.</div>
+                    <div class="text-xs text-zinc-500 py-2">Tidak ada gudang aktif</div>
                 @endforelse
             </div>
         </div>
@@ -173,7 +161,7 @@
         <div class="space-y-4">
             <div>
                 <flux:heading size="lg">Pilih Ruangan Emulasi</flux:heading>
-                <flux:subheading>Simulasikan sudut pandang unit pelayanan.</flux:subheading>
+                <flux:subheading>Simulasikan sudut pandang unit pelayanan</flux:subheading>
             </div>
             <div class="space-y-1 max-h-60 overflow-y-auto">
                 @forelse ($daftarUnit as $unit)
@@ -187,7 +175,7 @@
                         <flux:icon icon="chevron-right" class="w-4 h-4 text-zinc-400" />
                     </button>
                 @empty
-                    <div class="text-xs text-zinc-500 py-2">Tidak ada unit aktif.</div>
+                    <div class="text-xs text-zinc-500 py-2">Tidak ada unit aktif</div>
                 @endforelse
             </div>
         </div>

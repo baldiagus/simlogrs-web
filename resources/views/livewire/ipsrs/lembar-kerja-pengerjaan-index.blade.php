@@ -52,7 +52,7 @@
                         {{-- Kode SPK --}}
                         <flux:table.cell class="font-mono font-semibold text-xs text-zinc-900 dark:text-zinc-100">
                             <div>{{ $spk->kode }}</div>
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans mt-0.5">
                                 {{ $spk->tanggal_penugasan?->format('d/m/Y') }}
                             </div>
                         </flux:table.cell>

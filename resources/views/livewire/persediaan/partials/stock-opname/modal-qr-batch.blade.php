@@ -9,7 +9,7 @@
                     <div class="flex justify-center mb-3">
                         {!! $qrCodeSvg !!}
                     </div>
-                    <div class="font-mono font-extrabold text-sm text-zinc-900 dark:text-zinc-100">
+                    <div class="font-mono font-semibold text-sm text-zinc-900 dark:text-zinc-100">
                         {{ $selectedBatchQr->nomor_batch }}
                     </div>
                     <div class="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mt-0.5">

@@ -44,7 +44,7 @@
                                             <flux:icon name="{{ in_array($bItem['tipe'] ?? '', ['jpg','jpeg','png','webp']) ? 'photo' : 'document-text' }}" class="size-4 text-blue-600" />
                                             <span class="font-medium text-zinc-900 dark:text-zinc-100">{{ $bItem['nama'] ?? 'Dokumen Bukti' }}</span>
                                             @if (!empty($bItem['ukuran']))
-                                                <span class="text-[10px] text-zinc-400 font-mono">({{ number_format($bItem['ukuran'] / 1024, 1) }} KB)</span>
+                                                <span class="text-[11px] text-zinc-400 font-mono">({{ number_format($bItem['ukuran'] / 1024, 1) }} KB)</span>
                                             @endif
                                         </div>
                                         <a href="{{ Storage::disk('public')->url($bItem['path'] ?? '') }}" target="_blank" class="text-xs text-blue-600 hover:underline inline-flex items-center gap-1 font-semibold">
@@ -83,7 +83,7 @@
                         placeholder="Berikan catatan penilaian kelaikan tindakan perbaikan atau arahan perbaikan lanjutan..."
                         class="w-full text-xs rounded-lg border {{ $errors->has('catatan_evaluasi') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none"
                     ></textarea>
-                    @error('catatan_evaluasi') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('catatan_evaluasi') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="flex justify-end pt-3 border-t border-zinc-100 dark:border-zinc-800">

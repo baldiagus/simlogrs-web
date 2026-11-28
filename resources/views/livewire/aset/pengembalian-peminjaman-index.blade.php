@@ -81,10 +81,10 @@
                             <flux:table.cell style="white-space: normal;">
                                 @if ($pinjam->tipe_penyedia === 'GUDANG')
                                     <div class="text-xs font-medium text-zinc-800 dark:text-zinc-200">{{ $pinjam->gudangPenyedia?->nama ?? '-' }}</div>
-                                    <span class="text-[10px] text-zinc-500 font-medium">(Gudang Sentral)</span>
+                                    <span class="text-[11px] text-zinc-500 font-medium">(Gudang Sentral)</span>
                                 @else
                                     <div class="text-xs font-medium text-zinc-800 dark:text-zinc-200">{{ $pinjam->unitPenyedia?->nama ?? '-' }}</div>
-                                    <span class="text-[10px] text-zinc-500 font-medium">(Ruangan Asal)</span>
+                                    <span class="text-[11px] text-zinc-500 font-medium">(Ruangan Asal)</span>
                                 @endif
                             </flux:table.cell>
 

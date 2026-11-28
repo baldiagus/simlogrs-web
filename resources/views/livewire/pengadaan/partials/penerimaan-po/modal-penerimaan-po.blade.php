@@ -11,7 +11,7 @@
                     </flux:subheading>
                 </div>
                 <div class="text-left sm:text-right">
-                    <div class="text-[10px] font-medium text-zinc-700 dark:text-zinc-300">No. Penerimaan</div>
+                    <div class="text-[11px] font-medium text-zinc-700 dark:text-zinc-300">No. Penerimaan</div>
                     <div class="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-0.5 rounded mt-0.5 border border-zinc-200 dark:border-zinc-700">
                         {{ $kode ?: 'OTOMATIS' }}
                     </div>
@@ -89,7 +89,7 @@
                                 {{-- Baris 1: Ringkasan Pesanan (PO) --}}
                                 <div class="px-3 py-2.5 bg-zinc-50/80 dark:bg-zinc-800/40 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-t-xl">
                                     <div class="flex items-center gap-2.5">
-                                        <div class="size-5 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center text-[10px] font-bold shrink-0">
+                                        <div class="size-5 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 flex items-center justify-center text-[11px] font-bold shrink-0">
                                             {{ $idx + 1 }}
                                         </div>
                                         <span class="font-medium text-sm text-zinc-900 dark:text-zinc-100">{{ $row['nama_barang'] }}</span>
@@ -129,7 +129,7 @@
                                                     placeholder="Maks: {{ $row['sisa'] }}"
                                                     class="w-full text-right font-mono tabular-nums text-sm rounded-md border {{ $errors->has("itemRows.{$idx}.jumlah_diterima") ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-shadow"
                                                 />
-                                                @error("itemRows.{$idx}.jumlah_diterima") <span class="text-red-500 text-[10px] mt-0.5 leading-tight font-medium">{{ $message }}</span> @enderror
+                                                @error("itemRows.{$idx}.jumlah_diterima") <span class="text-red-500 text-[11px] mt-0.5 leading-tight font-medium">{{ $message }}</span> @enderror
                                             </div>
 
                                             <div class="flex flex-col">
@@ -145,7 +145,7 @@
                                                     x-on:input="if (parseInt($el.value) > {{ (int) $row['jumlah_dipesan'] }}) $el.value = {{ (int) $row['jumlah_dipesan'] }}; if (parseInt($el.value) < 0) $el.value = 0;"
                                                     class="w-full text-right font-mono tabular-nums text-sm rounded-md border {{ $errors->has("itemRows.{$idx}.jumlah_rusak") ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-shadow"
                                                 />
-                                                @error("itemRows.{$idx}.jumlah_rusak") <span class="text-red-500 text-[10px] mt-0.5 leading-tight">{{ $message }}</span> @enderror
+                                                @error("itemRows.{$idx}.jumlah_rusak") <span class="text-red-500 text-[11px] mt-0.5 leading-tight">{{ $message }}</span> @enderror
                                             </div>
 
                                             <div class="flex flex-col">
@@ -158,7 +158,7 @@
                                                     placeholder="Batch pabrik..."
                                                     class="w-full font-mono uppercase text-sm rounded-md border {{ $errors->has("itemRows.{$idx}.nomor_batch") ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-shadow"
                                                 />
-                                                @error("itemRows.{$idx}.nomor_batch") <span class="text-red-500 text-[10px] mt-0.5 leading-tight font-medium">{{ $message }}</span> @enderror
+                                                @error("itemRows.{$idx}.nomor_batch") <span class="text-red-500 text-[11px] mt-0.5 leading-tight font-medium">{{ $message }}</span> @enderror
                                             </div>
 
                                             <div class="flex flex-col">

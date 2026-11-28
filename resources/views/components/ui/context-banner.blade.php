@@ -13,9 +13,9 @@
         <button
             wire:click="resetKonteksGlobal"
             type="button"
-            class="bg-amber-700 hover:bg-amber-800 text-white text-[11px] px-2.5 py-1 rounded font-bold uppercase tracking-wider transition-colors"
+            class="bg-amber-700 hover:bg-amber-800 text-white text-xs px-3 py-1 rounded-md font-medium transition-colors"
         >
-            Reset Mode Global
+            Reset ke Global
         </button>
     </div>
 @endif

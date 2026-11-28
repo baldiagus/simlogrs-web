@@ -42,28 +42,28 @@
                             <input type="radio" wire:model="servisPrioritas" value="SEDANG" class="text-blue-600">
                             <div>
                                 <div class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Sedang (Rutin)</div>
-                                <div class="text-[10px] text-zinc-400">Kerusakan minor / gangguan ringan</div>
+                                <div class="text-[11px] text-zinc-400">Kerusakan minor / gangguan ringan</div>
                             </div>
                         </label>
                         <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer {{ $servisPrioritas === 'TINGGI' ? 'border-amber-500 bg-amber-50/50 dark:bg-amber-950/20' : 'border-zinc-200 dark:border-zinc-700' }}">
                             <input type="radio" wire:model="servisPrioritas" value="TINGGI" class="text-amber-600">
                             <div>
                                 <div class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Tinggi</div>
-                                <div class="text-[10px] text-zinc-400">Menghambat operasional sebagian</div>
+                                <div class="text-[11px] text-zinc-400">Menghambat operasional sebagian</div>
                             </div>
                         </label>
                         <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer {{ $servisPrioritas === 'CITO' ? 'border-red-500 bg-red-50/50 dark:bg-red-950/20' : 'border-zinc-200 dark:border-zinc-700' }}">
                             <input type="radio" wire:model="servisPrioritas" value="CITO" class="text-red-600">
                             <div>
                                 <div class="text-xs font-semibold text-red-600 dark:text-red-400">CITO (Darurat Pasien)</div>
-                                <div class="text-[10px] text-zinc-400">Mati total & kritis layanan</div>
+                                <div class="text-[11px] text-zinc-400">Mati total & kritis layanan</div>
                             </div>
                         </label>
                         <label class="flex items-center gap-2 p-2 rounded-lg border cursor-pointer {{ $servisPrioritas === 'RENDAH' ? 'border-zinc-400 bg-zinc-50/50 dark:bg-zinc-800/40' : 'border-zinc-200 dark:border-zinc-700' }}">
                             <input type="radio" wire:model="servisPrioritas" value="RENDAH" class="text-zinc-600">
                             <div>
                                 <div class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Rendah</div>
-                                <div class="text-[10px] text-zinc-400">Perbaikan terjadwal berkala</div>
+                                <div class="text-[11px] text-zinc-400">Perbaikan terjadwal berkala</div>
                             </div>
                         </label>
                     </div>

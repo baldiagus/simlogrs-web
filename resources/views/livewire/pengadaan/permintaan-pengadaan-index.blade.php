@@ -82,7 +82,7 @@
                             <button type="button" wire:click="showDetail({{ $item->id }})" class="text-left font-medium text-xs text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors line-clamp-2">
                                 {{ $item->nama_pemohon }}
                             </button>
-                            <div class="text-[10px] text-zinc-400 mt-0.5 font-mono flex items-center gap-1">
+                            <div class="text-[11px] text-zinc-400 mt-0.5 font-mono flex items-center gap-1">
                                 @if ($item->unit_id)
                                     <span class="text-emerald-600 dark:text-emerald-400 font-semibold">[Unit]</span>
                                 @elseif ($item->gudang_id)

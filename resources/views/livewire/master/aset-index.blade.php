@@ -157,7 +157,7 @@
                         {{-- Nilai Perolehan --}}
                         <flux:table.cell class="text-right font-mono text-xs tabular-nums">
                             <x-ui.rupiah :value="$item->nilai_perolehan" class="font-semibold text-zinc-900 dark:text-zinc-100" />
-                            <div class="text-[10px] text-zinc-500 dark:text-zinc-400">{{ $item->tanggal_perolehan->format('d/m/Y') }}</div>
+                            <div class="text-[11px] text-zinc-500 dark:text-zinc-400">{{ $item->tanggal_perolehan->format('d/m/Y') }}</div>
                         </flux:table.cell>
 
                         {{-- Status Aset --}}

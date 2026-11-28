@@ -206,7 +206,7 @@
                                                         <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $mod['label'] }}</div>
                                                         <div class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{{ $entityKey }}</div>
                                                         @if ($isSuperAdminLocked)
-                                                            <span class="inline-flex items-center gap-1 text-[10px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5">
+                                                            <span class="inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-semibold mt-0.5">
                                                                 <flux:icon name="lock-closed" class="size-3" />
                                                                 Terkunci
                                                             </span>

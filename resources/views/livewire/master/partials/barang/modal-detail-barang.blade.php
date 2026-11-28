@@ -37,7 +37,7 @@
                     <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-700/80 space-y-2.5">
                         <div class="font-semibold text-zinc-800 dark:text-zinc-200 pb-1.5 border-b border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-between">
                             <span>Spesifikasi & Rekanan</span>
-                            <span class="text-[10px] text-zinc-400 font-mono">KLASIFIKASI</span>
+                            <span class="text-[11px] text-zinc-400 font-mono">KLASIFIKASI</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
@@ -59,7 +59,7 @@
                     <div class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/80 dark:border-zinc-700/80 space-y-2.5">
                         <div class="font-semibold text-zinc-800 dark:text-zinc-200 pb-1.5 border-b border-zinc-200/60 dark:border-zinc-700/60 flex items-center justify-between">
                             <span>Pengendalian Stok & Finansial</span>
-                            <span class="text-[10px] text-zinc-400 font-mono">BUFFER & NILAI</span>
+                            <span class="text-[11px] text-zinc-400 font-mono">BUFFER & NILAI</span>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
@@ -235,7 +235,7 @@
                                             <tr>
                                                 <td class="py-2 px-2.5">
                                                     <div class="font-mono font-semibold text-zinc-900 dark:text-zinc-100">{{ $batch->nomor_batch }}</div>
-                                                    <div class="text-[10px] text-zinc-400 font-mono">
+                                                    <div class="text-[11px] text-zinc-400 font-mono">
                                                         {{ $batch->gudang?->nama ?? 'Gudang' }} &bull; {{ $batch->lokasiGudang?->nama_lokasi ?? 'Rak -' }}
                                                     </div>
                                                 </td>
@@ -278,7 +278,7 @@
                                             <tr>
                                                 <td class="py-2 px-2.5">
                                                     <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $stkR->unit?->nama ?? '-' }}</div>
-                                                    <div class="text-[10px] text-zinc-400 font-mono">Kode: {{ $stkR->unit?->kode ?? '-' }}</div>
+                                                    <div class="text-[11px] text-zinc-400 font-mono">Kode: {{ $stkR->unit?->kode ?? '-' }}</div>
                                                 </td>
                                                 <td class="py-2 px-2.5 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                                                     {{ number_format($stkR->jumlah, 0, ',', '.') }}

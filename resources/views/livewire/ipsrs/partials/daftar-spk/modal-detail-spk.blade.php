@@ -63,7 +63,7 @@
                                         src="{{ asset('storage/' . ltrim($selectedSpk->permintaanMaintenance->foto_kerusakan, '/')) }}"
                                         onerror="this.onerror=null; this.src='/storage/{{ ltrim($selectedSpk->permintaanMaintenance->foto_kerusakan, '/') }}';"
                                         alt="Foto Kerusakan {{ $selectedSpk->permintaanMaintenance->kode }}"
-                                        class="max-h-40 w-auto object-cover rounded group-hover:scale-105 transition duration-300"
+                                        class="max-h-40 w-auto object-cover rounded transition-opacity duration-150"
                                     />
                                     <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-medium text-[11px] gap-1 transition">
                                         <flux:icon name="arrow-top-right-on-square" class="size-3.5" />

@@ -63,7 +63,7 @@
                                         src="{{ asset('storage/' . ltrim($selectedTiket->foto_kerusakan, '/')) }}"
                                         onerror="this.onerror=null; this.src='/storage/{{ ltrim($selectedTiket->foto_kerusakan, '/') }}';"
                                         alt="Foto Bukti Kerusakan {{ $selectedTiket->kode }}"
-                                        class="max-h-36 w-auto object-cover rounded-lg group-hover:scale-105 transition duration-300"
+                                        class="max-h-36 w-auto object-cover rounded-lg transition-opacity duration-150"
                                     />
                                     <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-medium text-xs gap-1.5 transition">
                                         <flux:icon name="arrow-top-right-on-square" class="size-4" />
@@ -119,7 +119,7 @@
                             <div class="p-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900 text-xs space-y-1.5">
                                 <div class="flex items-center justify-between">
                                     <span class="font-semibold text-zinc-800 dark:text-zinc-200">Teknisi: {{ $log->teknisi?->nama }} ({{ $log->tanggal_pengerjaan?->format('d/m/Y H:i') }})</span>
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ $log->hasil === 'BERHASIL' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : ($log->hasil === 'PENDING' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300') }}">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase {{ $log->hasil === 'BERHASIL' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : ($log->hasil === 'PENDING' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300') }}">
                                         {{ $log->hasil }}
                                     </span>
                                 </div>

@@ -37,7 +37,7 @@
                                     <td class="p-2.5 text-center text-zinc-400 font-mono">{{ $loop->iteration }}</td>
                                     <td class="p-2.5">
                                         <div class="font-medium text-zinc-900 dark:text-zinc-100">{{ $det->barang?->nama }}</div>
-                                        <div class="text-[10px] text-zinc-500 font-mono">{{ $det->barang?->kode }}</div>
+                                        <div class="text-[11px] text-zinc-500 font-mono">{{ $det->barang?->kode }}</div>
                                     </td>
                                     <td class="p-2.5 font-mono text-zinc-800 dark:text-zinc-200">
                                         {{ $det->stokBatch?->nomor_batch ?? '-' }}

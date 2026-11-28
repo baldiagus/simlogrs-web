@@ -29,7 +29,7 @@
         {{-- Pengeluaran Amprah Unit --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
             <div class="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Total Pengeluaran Amprah Unit</span>
+                <span class="text-xs font-medium">Total Pengeluaran Amprah Unit</span>
                 <flux:icon name="truck" class="size-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
@@ -43,7 +43,7 @@
         {{-- Konsumsi Sparepart IPSRS --}}
         <flux:card class="space-y-2 p-5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs">
             <div class="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                <span class="text-xs font-semibold uppercase tracking-wider">Total Konsumsi Sparepart IPSRS</span>
+                <span class="text-xs font-medium">Total Konsumsi Sparepart IPSRS</span>
                 <flux:icon name="wrench" class="size-5 text-indigo-600 dark:text-indigo-400" />
             </div>
             <div class="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 tabular-nums">
@@ -123,7 +123,7 @@
                                     <div class="font-semibold text-zinc-900 dark:text-zinc-100">
                                         {{ $anggaran->nama ?? $anggaran->unit?->nama ?? $anggaran->pos_anggaran }}
                                     </div>
-                                    <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">Kode: {{ $anggaran->kode }}</div>
+                                    <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono">Kode: {{ $anggaran->kode }}</div>
                                 </td>
                                 <td class="py-2.5 px-3 font-mono text-right text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">
                                     Rp {{ number_format($distribusi, 0, ',', '.') }}

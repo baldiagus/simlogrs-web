@@ -17,9 +17,12 @@
 
     <form wire:submit="gantiPassword" class="space-y-4">
         <flux:input
+            id="current-password"
             wire:model="password_saat_ini"
             label="Kata Sandi Sementara Saat Ini"
             type="password"
+            autocomplete="current-password"
+            enterkeyhint="next"
             placeholder="••••••••"
             required
             autofocus
@@ -28,20 +31,26 @@
         />
 
         <flux:input
+            id="new-password"
             wire:model="password_baru"
             label="Kata Sandi Baru"
             type="password"
+            autocomplete="new-password"
+            enterkeyhint="next"
             placeholder="Minimal 8 karakter kombinasi"
-            description="Minimal 8 karakter, wajib mengandung kombinasi huruf dan angka."
+            description="Minimal 8 karakter, wajib mengandung kombinasi huruf dan angka"
             required
             viewable
             icon="lock-closed"
         />
 
         <flux:input
+            id="new-password-confirmation"
             wire:model="password_baru_confirmation"
             label="Ulangi Kata Sandi Baru"
             type="password"
+            autocomplete="new-password"
+            enterkeyhint="done"
             placeholder="Ulangi kata sandi baru"
             required
             viewable

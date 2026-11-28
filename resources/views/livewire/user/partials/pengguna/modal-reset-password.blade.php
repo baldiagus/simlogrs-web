@@ -30,24 +30,24 @@
                         <span class="text-zinc-500 font-medium">Username Login</span>
                         <span class="font-mono font-semibold text-zinc-800 dark:text-zinc-200">{{ $tempPasswordData['username'] ?? '-' }}</span>
                     </div>
-                    <div class="pt-1 space-y-1.5">
-                        <span class="text-zinc-500 font-medium block">Kata Sandi Sementara</span>
+                    <div class="pt-1 space-y-1.5" x-data="{ copied: false }">
+                        <label for="temp-password-input" class="text-zinc-500 font-medium block">Kata Sandi Sementara</label>
                         <div class="flex items-center gap-2">
                             <input
                                 type="text"
                                 readonly
                                 value="{{ $tempPasswordData['tempPassword'] ?? '' }}"
                                 id="temp-password-input"
-                                class="w-full h-9 text-sm font-mono font-bold tracking-widest text-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 select-all"
+                                class="w-full h-9 text-sm font-mono font-medium tracking-wider text-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 select-all"
                             />
                             <flux:button
                                 type="button"
                                 size="sm"
                                 variant="primary"
                                 icon="clipboard-document"
-                                onclick="navigator.clipboard.writeText(document.getElementById('temp-password-input').value); alert('Kata sandi sementara berhasil disalin!');"
+                                x-on:click="navigator.clipboard.writeText(document.getElementById('temp-password-input').value); copied = true; setTimeout(() => copied = false, 2000)"
                             >
-                                Salin
+                                <span x-text="copied ? 'Tersalin' : 'Salin'">Salin</span>
                             </flux:button>
                         </div>
                     </div>

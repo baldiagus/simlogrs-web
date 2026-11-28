@@ -17,7 +17,7 @@
                     placeholder="Contoh: Gudang Sentral Logistik / Pengadaan PO-2026-003..."
                     class="w-full text-xs rounded-lg border {{ $errors->has('objek_audit') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none"
                 />
-                @error('objek_audit') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                @error('objek_audit') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -75,7 +75,7 @@
                             live="true"
                         />
                         @if ($gudang_id)
-                            <p class="text-[10px] text-zinc-400 mt-1 italic">Nonaktif karena Fasilitas Gudang telah dipilih.</p>
+                            <p class="text-[11px] text-zinc-400 mt-1 italic">Nonaktif karena Fasilitas Gudang telah dipilih.</p>
                         @endif
                     </div>
 
@@ -89,7 +89,7 @@
                             live="true"
                         />
                         @if ($unit_id)
-                            <p class="text-[10px] text-zinc-400 mt-1 italic">Nonaktif karena Unit Ruangan telah dipilih.</p>
+                            <p class="text-[11px] text-zinc-400 mt-1 italic">Nonaktif karena Unit Ruangan telah dipilih.</p>
                         @endif
                     </div>
                 </div>
@@ -110,7 +110,7 @@
                     placeholder="Uraikan temuan ketidaksesuaian, pasal SOP yang dilanggar, dan dampak operasionalnya..."
                     class="w-full text-xs rounded-lg border {{ $errors->has('ringkasan') ? 'border-red-500 dark:border-red-500 ring-1 ring-red-500/30' : 'border-zinc-300 dark:border-zinc-700' }} bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-900 dark:text-zinc-100 focus:outline-none"
                 ></textarea>
-                @error('ringkasan') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                @error('ringkasan') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex justify-end pt-3 border-t border-zinc-100 dark:border-zinc-800">

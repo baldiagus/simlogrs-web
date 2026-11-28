@@ -5,13 +5,54 @@
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/600.css';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
     body {
         font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+    }
+
+    [data-flux-table] {
+        overflow-x: auto;
+        max-inline-size: 100%;
+    }
+}
+
+/* Viewport-aware popover dropdown for searchable-select */
+@supports (position-area: block-end) {
+    [popover].ss-popover {
+        inset: auto;
+        margin: 0;
+        margin-block-start: 0.25rem;
+        width: anchor-size(width);
+        min-width: 14rem;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+}
+
+@supports not (position-area: block-end) {
+    [popover].ss-popover {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        top: var(--ss-top, 4rem);
+        left: var(--ss-left, 1rem);
+        width: var(--ss-width, 18rem);
     }
 }

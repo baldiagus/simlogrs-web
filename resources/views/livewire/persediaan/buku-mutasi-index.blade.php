@@ -108,7 +108,7 @@
                         {{-- Waktu --}}
                         <flux:table.cell class="text-xs tabular-nums text-zinc-600 dark:text-zinc-400">
                             <div>{{ $item->dibuat_pada?->format('d/m/Y') }}</div>
-                            <div class="text-[10px] text-zinc-500 font-mono">{{ $item->dibuat_pada?->format('H:i:s') }}</div>
+                            <div class="text-[11px] text-zinc-500 font-mono">{{ $item->dibuat_pada?->format('H:i:s') }}</div>
                         </flux:table.cell>
 
                         {{-- Komoditas & Batch --}}
@@ -127,7 +127,7 @@
                                 {{ $item->gudang?->nama ?? '-' }}
                             </div>
                             @if ($item->lokasiGudang)
-                                <div class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+                                <div class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
                                     Rak: {{ $item->lokasiGudang->nama }} ({{ $item->lokasiGudang->kode }})
                                 </div>
                             @endif
@@ -143,7 +143,7 @@
                         {{-- Jumlah --}}
                         <flux:table.cell class="text-right font-mono font-bold text-xs tabular-nums {{ $item->jenis === 'MASUK' ? 'text-emerald-600 dark:text-emerald-400' : ($item->jenis === 'KELUAR' ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-900 dark:text-zinc-100') }}">
                             {{ $item->jenis === 'MASUK' ? '+' : ($item->jenis === 'KELUAR' ? '-' : '') }}{{ number_format($item->jumlah, 0, ',', '.') }}
-                            <span class="text-[10px] font-normal font-sans text-zinc-500">{{ $item->barang?->satuan?->simbol ?? 'Unit' }}</span>
+                            <span class="text-[11px] font-normal font-sans text-zinc-500">{{ $item->barang?->satuan?->simbol ?? 'Unit' }}</span>
                         </flux:table.cell>
 
                         {{-- Saldo Sebelum & Sesudah --}}
@@ -158,7 +158,7 @@
                             <div class="text-xs text-zinc-800 dark:text-zinc-200 truncate max-w-[170px]" title="{{ $item->keterangan }}">
                                 {{ $item->keterangan ?: '-' }}
                             </div>
-                            <div class="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
+                            <div class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">
                                 Ref: {{ $item->referensi_jenis }} #{{ $item->referensi_id }}
                             </div>
                         </flux:table.cell>

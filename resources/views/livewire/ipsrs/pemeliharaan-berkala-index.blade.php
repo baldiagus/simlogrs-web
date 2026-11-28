@@ -108,11 +108,11 @@
                                     {{ $item->tanggal_berikutnya?->format('d/m/Y') ?? '-' }}
                                 </div>
                                 @if ($isOverdue)
-                                    <span class="inline-block text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                                    <span class="inline-block text-[11px] font-bold text-rose-600 dark:text-rose-400">
                                         LEWAT JATUH TEMPO
                                     </span>
                                 @elseif ($isToday)
-                                    <span class="inline-block text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                                    <span class="inline-block text-[11px] font-bold text-amber-600 dark:text-amber-400">
                                         HARI INI
                                     </span>
                                 @endif
@@ -225,7 +225,7 @@
                         </div>
                         <span class="text-xs text-zinc-500 dark:text-zinc-400 shrink-0">sekali</span>
                     </div>
-                    @error('interval_nilai') <p class="text-[10px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
+                    @error('interval_nilai') <p class="text-[11px] text-red-500 mt-0.5">{{ $message }}</p> @enderror
                 </div>
 
                 <div>

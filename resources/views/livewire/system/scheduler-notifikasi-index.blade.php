@@ -41,11 +41,11 @@
                 {{-- Metric Chips --}}
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Batch Terkunci</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Batch Terkunci</div>
                         <div class="text-base font-bold font-mono text-rose-600 dark:text-rose-400">{{ $lastSweep['expired_count'] ?? 0 }}</div>
                     </div>
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Pantauan &le;90 Hari</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Pantauan &le;90 Hari</div>
                         <div class="text-base font-bold font-mono text-amber-600 dark:text-amber-400">{{ $lastSweep['warning_count'] ?? 0 }}</div>
                     </div>
                 </div>
@@ -100,11 +100,11 @@
                 {{-- Metric Chips --}}
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Pinjaman Overdue</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Pinjaman Overdue</div>
                         <div class="text-base font-bold font-mono text-rose-600 dark:text-rose-400">{{ $lastOverdue['overdue_count'] ?? 0 }}</div>
                     </div>
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Notifikasi Terbit</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Notifikasi Terbit</div>
                         <div class="text-base font-bold font-mono text-blue-600 dark:text-blue-400">{{ $lastOverdue['notif_count'] ?? 0 }}</div>
                     </div>
                 </div>
@@ -159,11 +159,11 @@
                 {{-- Metric Chips --}}
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Item &lt; Minimum</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Item &lt; Minimum</div>
                         <div class="text-base font-bold font-mono text-rose-600 dark:text-rose-400">{{ $lastStokMin['low_stock_count'] ?? 0 }}</div>
                     </div>
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Notifikasi Terbit</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Notifikasi Terbit</div>
                         <div class="text-base font-bold font-mono text-blue-600 dark:text-blue-400">{{ $lastStokMin['notif_count'] ?? 0 }}</div>
                     </div>
                 </div>
@@ -218,11 +218,11 @@
                 {{-- Metric Chips --}}
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Jadwal Siap Servis</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Jadwal Siap Servis</div>
                         <div class="text-base font-bold font-mono text-amber-600 dark:text-amber-400">{{ $jadwalSiapCount }}</div>
                     </div>
                     <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Tiket SPK Terbit</div>
+                        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Tiket SPK Terbit</div>
                         <div class="text-base font-bold font-mono text-indigo-600 dark:text-indigo-400">{{ $lastPreventive['created_count'] ?? 0 }}</div>
                     </div>
                 </div>
@@ -272,19 +272,19 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
             <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Antrean Tertunda</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Antrean Tertunda</div>
                 <div class="text-base font-bold font-mono {{ $statusPush['tertunda'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-zinc-800 dark:text-zinc-200' }}">{{ $statusPush['tertunda'] }}</div>
             </div>
             <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Detak Worker Terakhir</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Detak Worker Terakhir</div>
                 <div class="text-base font-bold font-mono text-zinc-800 dark:text-zinc-200">{{ $statusPush['detak'] }}</div>
             </div>
             <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Perangkat Terdaftar</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Perangkat Terdaftar</div>
                 <div class="text-base font-bold font-mono text-blue-600 dark:text-blue-400">{{ $statusPush['perangkat'] }}</div>
             </div>
             <div class="p-2 rounded-lg bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/80">
-                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">Pengguna Ber-token</div>
+                <div class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Pengguna Ber-token</div>
                 <div class="text-base font-bold font-mono text-indigo-600 dark:text-indigo-400">{{ $statusPush['pengguna'] }}</div>
             </div>
         </div>

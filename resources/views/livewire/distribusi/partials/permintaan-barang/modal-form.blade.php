@@ -16,7 +16,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                            No. Amprah <span class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono font-normal">(Otomatis)</span>
+                            No. Amprah <span class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono font-normal">(Otomatis)</span>
                         </label>
                         <input
                             type="text"

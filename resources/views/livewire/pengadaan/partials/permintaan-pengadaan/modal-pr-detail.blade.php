@@ -12,9 +12,9 @@
                         <div class="text-xs text-zinc-500 dark:text-zinc-400">Pemohon (Unit / Gudang)</div>
                         <div class="font-medium text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5 mt-0.5">
                             @if ($selectedPr->unit_id)
-                                <span class="text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Unit</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded font-mono font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Unit</span>
                             @elseif ($selectedPr->gudang_id)
-                                <span class="text-[10px] px-1.5 py-0.2 rounded font-mono font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Gudang</span>
+                                <span class="text-[11px] px-1.5 py-0.2 rounded font-mono font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Gudang</span>
                             @endif
                             <span>{{ $selectedPr->nama_pemohon }}</span>
                         </div>
