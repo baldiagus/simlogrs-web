@@ -60,6 +60,27 @@ docker compose exec app npm install && docker compose exec app npm run build
 
 Semua perintah `artisan`, `composer`, dan `npm` dijalankan di dalam container (`docker compose exec app ...`).
 
+### Akses dari Klien Mobile (APK) & Flutter Web
+
+REST API tersedia di `/api/v1` (cek status di `GET /api/v1/health`, harus mengembalikan JSON dengan `"sukses": true`).
+
+| Skenario Klien | `API_BASE_URL` yang dipakai | Catatan |
+|---|---|---|
+| Flutter Web / lokal | `http://127.0.0.1:8000/api/v1` | Default CORS mengizinkan `localhost` dan `127.0.0.1`. |
+| Android USB (`adb reverse`) | `http://127.0.0.1:8000/api/v1` | Jalankan `adb reverse tcp:8000 tcp:8000` di host. |
+| Emulator Android | `http://10.0.2.2:8000/api/v1` | Loopback host bawaan emulator. |
+| Android di Wi-Fi LAN | `http://<IP_LAN>:8000/api/v1` | Wajib buka port `8000` di firewall, satu subnet/VLAN, dan *AP/Client Isolation* router nonaktif. |
+| Staging / Produksi | `https://<domain>/api/v1` | Disarankan (mis. domain RS, Cloudflare Tunnel, atau ngrok). |
+
+- **Cek IP LAN server:** jalankan `ipconfig` (Windows, lihat *IPv4 Address* adapter Wi-Fi/LAN aktif) atau `hostname -I` (Linux).
+- **Android cleartext HTTP:** klien `simlogrs-app` memblokir `http://` selain `localhost`, `127.0.0.1`, dan `10.0.2.2` melalui `android/app/src/main/res/xml/network_security_config.xml`. Untuk APK yang mengakses server via IP LAN tanpa HTTPS, IP/hostname tersebut harus didaftarkan di file itu—atau gunakan **HTTPS** (direkomendasikan).
+- **CORS untuk Flutter Web (`config/cors.php`):** jika Flutter Web diakses dari origin selain `localhost`/`127.0.0.1` (mis. IP LAN atau domain produksi), tambahkan di `.env`:
+  ```env
+  CORS_ALLOWED_ORIGINS=https://app.rs-anda.id,http://192.168.1.50:8080
+  ```
+  Lalu jalankan `docker compose exec app php artisan config:clear`.
+- **Trusted proxy (`config/trustedproxy.php`):** default mempercayai `127.0.0.1`, `10.0.0.0/8`, `172.16.0.0/12`, dan `192.168.0.0/16`; sesuaikan via `TRUSTED_PROXIES` di `.env` jika berada di belakang reverse proxy lain.
+
 ### HTTPS melalui ngrok
 
 Ngrok di host meneruskan HTTPS publik ke HTTP Nginx. `docker/nginx/default.conf`
